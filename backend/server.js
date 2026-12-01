@@ -11,7 +11,7 @@ const os   = require('os');
 const { WebSocketServer } = require('ws');
 
 const PORT       = 3000;
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = path.join(__dirname, '../public');
 
 // ─── Física / dimensões (canvas lógico 600×800 — vertical, retrato) ──────────
 // Ringue: proporção oficial 7.3 × 3.7 → canvas 800 (comprimento) × 600 (largura)
