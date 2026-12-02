@@ -2,7 +2,8 @@
 (function () {
 
 // ─── WebSocket ────────────────────────────────────────────────────────────────
-const ws = new WebSocket(`ws://${location.host}`);
+const WS_PROTO = location.protocol === 'https:' ? 'wss' : 'ws';
+const ws = new WebSocket(`${WS_PROTO}://${location.host}`);
 
 // ─── Estado ───────────────────────────────────────────────────────────────────
 let cfg       = null;   // config vinda do servidor
