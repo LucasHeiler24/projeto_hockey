@@ -44,7 +44,7 @@ A real-time game built by a university class, running publicly under the institu
 
 ## Evidence on Hand
 
-- The class roster: 49 student names supplied by the professor on 2026-12-03, stored in `public/data/alunos.json`. Only names are published. Enrollment numbers, birth dates and grades were supplied alongside and must never be published or stored in the repository.
+- The class roster: 35 student names supplied by the professor (list updated 2026-12-03), stored in `public/data/alunos.json`. Only names are published. Enrollment numbers, birth dates and grades were supplied alongside and must never be published or stored in the repository.
 - Faculty: Mauricio Henning, coordinator of the Software Engineering course (coordenador do curso de Engenharia de Software); Mirian Bernadete Bertoldi Oberziner, coordinator of the extension program (coordenadora da extensão); Luiz Almeida Junior, PAC professor (professor do PAC).
 - Original game code: Lucas Heiler (GitHub `LucasHeiler24`).
 - Real game screenshots can be captured from the running app. A top-down robot sprite concept generated with Meshy exists outside the repository.
