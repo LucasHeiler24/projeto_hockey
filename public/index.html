@@ -4,9 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>Hockey de Robôs · Católica SC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preload" href="fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
   <link rel="stylesheet" href="zine.css"/>
   <link rel="stylesheet" href="style.css"/>
@@ -86,121 +84,101 @@
 </div>
 
 <!-- ═══════════════════════ TELA LOBBY ═══════════════════════ -->
-<div id="screen-lobby" class="screen d-none">
-  <div class="lobby-wrap">
-    <header class="text-center mb-3">
-      <h1 class="orbitron fw-900 text-teal" style="font-size:clamp(1.4rem,5vw,2.1rem);letter-spacing:.06em;">
-        🏒 HOCKEY DE ROBÔS
-      </h1>
-      <div class="room-bar">
-        <div class="text-start">
-          <div class="room-label orbitron">SALA</div>
-          <div id="room-code" class="room-code orbitron">-----</div>
-        </div>
-        <div class="d-flex gap-2">
-          <button id="btn-copy-link" class="btn-ghost">🔗 Copiar link</button>
-          <button id="btn-leave-room" class="btn-ghost">Sair</button>
-        </div>
-      </div>
-      <p id="room-info" class="rajdhani text-muted mb-0">Compartilhe o código e escolham seus times</p>
-    </header>
+<div id="screen-lobby" class="screen zine-screen d-none">
+  <header class="zine-head">
+    <a class="wordmark" href="/" aria-label="Hockey de Robôs, início">
+      <svg aria-hidden="true" style="--team:#1f6fc4"><use href="#robo"/></svg>
+      <span><b>Hockey de Robôs</b><small>Católica SC · 2026</small></span>
+    </a>
+    <nav class="zine-nav" aria-label="Principal">
+      <a href="/guia" target="_blank" rel="noopener">Como jogar</a>
+      <a href="/alunos" target="_blank" rel="noopener">Quem fez</a>
+    </nav>
+  </header>
 
-    <!-- Slots -->
-    <div class="row g-2 mb-3">
-      <div class="col-6">
-        <div class="team-card border-blue">
-          <div class="team-header bg-blue">🔵 TIME AZUL</div>
-          <div id="slot-0" class="slot-row" data-slot="0"><span class="snum">R1</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-blue">Entrar</button></div>
-          <div id="slot-1" class="slot-row" data-slot="1"><span class="snum">R2</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-blue">Entrar</button></div>
-          <div id="slot-2" class="slot-row" data-slot="2"><span class="snum">R3</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-blue">Entrar</button></div>
-        </div>
+  <main class="wrap lobby">
+    <section class="lobby-top" aria-labelledby="lobby-titulo">
+      <div>
+        <h1 id="lobby-titulo">Sala <span id="room-code" class="room-code swipe">-----</span></h1>
+        <p id="room-info" class="lead-sm">Compartilhe o código e escolham seus times</p>
       </div>
-      <div class="col-6">
-        <div class="team-card border-red">
-          <div class="team-header bg-red">🔴 TIME VERMELHO</div>
-          <div id="slot-3" class="slot-row" data-slot="3"><span class="snum">R4</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-red">Entrar</button></div>
-          <div id="slot-4" class="slot-row" data-slot="4"><span class="snum">R5</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-red">Entrar</button></div>
-          <div id="slot-5" class="slot-row" data-slot="5"><span class="snum">R6</span><span class="sname text-muted">— vazio —</span><button class="btn-slot btn-red">Entrar</button></div>
-        </div>
+      <div class="room-actions">
+        <button id="btn-copy-link" class="btn" type="button">Copiar link</button>
+        <button id="btn-leave-room" class="hand-link" type="button">Sair da sala</button>
       </div>
+    </section>
+
+    <div class="teams">
+      <section class="team team-blue box" aria-labelledby="time-azul">
+        <h2 id="time-azul"><span class="dot" aria-hidden="true"></span>Time Azul</h2>
+        <div id="slot-0" class="slot-row" data-slot="0"><span class="snum">ATK</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+        <div id="slot-1" class="slot-row" data-slot="1"><span class="snum">ALA</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+        <div id="slot-2" class="slot-row" data-slot="2"><span class="snum">GOL</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+      </section>
+      <section class="team team-red box" aria-labelledby="time-vermelho">
+        <h2 id="time-vermelho"><span class="dot" aria-hidden="true"></span>Time Vermelho</h2>
+        <div id="slot-3" class="slot-row" data-slot="3"><span class="snum">ATK</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+        <div id="slot-4" class="slot-row" data-slot="4"><span class="snum">ALA</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+        <div id="slot-5" class="slot-row" data-slot="5"><span class="snum">GOL</span><span class="sname">livre</span><button class="btn-slot" type="button">Entrar</button></div>
+      </section>
     </div>
 
-    <!-- Controles -->
-    <div class="controls-hint mb-3">
-      <span class="orbitron text-teal" style="font-size:.65rem;letter-spacing:.1em;">CONTROLES</span>
-      <div class="d-flex gap-3 mt-1 flex-wrap justify-content-center">
-        <span><kbd>W</kbd>/<kbd>↑</kbd> Avançar</span>
-        <span><kbd>S</kbd>/<kbd>↓</kbd> Recuar</span>
-        <span><kbd>A</kbd>/<kbd>←</kbd> Esquerda</span>
-        <span><kbd>D</kbd>/<kbd>→</kbd> Direita</span>
-      </div>
+    <div class="lobby-start">
+      <button id="btn-start" class="btn" type="button" disabled>Iniciar partida</button>
+      <p id="start-hint">Ocupe pelo menos 1 vaga para iniciar</p>
     </div>
+    <p id="lobby-msg" class="msg-line" role="status"></p>
 
-    <div class="text-center">
-      <button id="btn-start" class="btn-action" disabled>▶ INICIAR PARTIDA</button>
-      <p id="start-hint" class="text-muted rajdhani mt-2 mb-0" style="font-size:.9rem;">Ocupe pelo menos 1 slot para iniciar</p>
-    </div>
-
-    <div id="lobby-msg" class="text-center mt-2 rajdhani fw-bold msg-line" role="status"></div>
-  </div>
+    <p class="controls-hint">Controles: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou as setas. Vaga livre é jogada pelo computador. <a href="/guia" target="_blank" rel="noopener">Ver todas as regras</a></p>
+  </main>
 </div>
 
 <!-- ═══════════════════════ MODAL NOME ═══════════════════════ -->
-<div class="modal fade" id="modal-name" tabindex="-1" data-bs-backdrop="static">
+<div class="modal fade" id="modal-name" tabindex="-1" data-bs-backdrop="static" aria-labelledby="modal-name-t">
   <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content modal-dark">
-      <div class="modal-header border-0 pb-1">
-        <h5 class="orbitron text-teal mb-0" style="font-size:.9rem;letter-spacing:.08em;">SEU NOME DE PILOTO</h5>
-      </div>
-      <div class="modal-body pt-1">
-        <input id="input-name" type="text" class="form-input" placeholder="Ex: VOLT-X" maxlength="20" autocomplete="off"/>
-      </div>
-      <div class="modal-footer border-0 pt-0">
-        <button id="btn-confirm-name" class="btn-action w-100">CONFIRMAR</button>
-      </div>
+    <div class="modal-content box note-paper">
+      <h2 id="modal-name-t">Seu nome de piloto</h2>
+      <label for="input-name" class="sr-only">Nome do piloto</label>
+      <span class="field-frame box"><input id="input-name" type="text" class="form-input" placeholder="Ex.: Volt-X" maxlength="20" autocomplete="off"/></span>
+      <button id="btn-confirm-name" class="btn" type="button">Confirmar</button>
     </div>
   </div>
 </div>
 
 <!-- ═══════════════════════ TELA JOGO ════════════════════════ -->
-<div id="screen-game" class="screen d-none flex-column">
-  <!-- HUD -->
+<div id="screen-game" class="screen zine-screen d-none flex-column">
   <div id="hud">
-    <div class="hud-side text-blue" id="score-blue">0</div>
+    <div class="hud-side" id="score-blue" aria-label="Placar do Time Azul">0</div>
     <div class="hud-center">
-      <div class="orbitron text-teal" style="font-size:.6rem;letter-spacing:.12em;">HOCKEY DE ROBÔS</div>
-      <div id="hud-timer" class="orbitron" style="font-size:2rem;font-weight:900;line-height:1.1;">5:00</div>
-      <div id="hud-status" class="rajdhani text-gold" style="font-size:.85rem;font-weight:700;min-height:1.1rem;"></div>
+      <div id="hud-timer" aria-live="off">5:00</div>
+      <div id="hud-status"></div>
     </div>
-    <div class="hud-side text-red" id="score-red">0</div>
+    <div class="hud-side" id="score-red" aria-label="Placar do Time Vermelho">0</div>
   </div>
 
-  <!-- Canvas -->
   <div id="canvas-wrap">
-    <canvas id="gameCanvas" width="600" height="800"></canvas>
-    <!-- Flash de gol -->
-    <div id="goal-flash" class="goal-flash"><span id="goal-flash-txt">GOL!</span></div>
+    <canvas id="gameCanvas" width="600" height="800" aria-label="Quadra da partida"></canvas>
+    <div id="goal-flash" class="goal-flash" aria-hidden="true"><span id="goal-flash-txt">GOL!</span></div>
   </div>
 
-  <!-- Rodapé do jogador -->
   <div id="player-bar">
-    Você controla: <span id="my-robot" class="text-gold">—</span>
+    Você controla: <span id="my-robot">—</span>
   </div>
 </div>
 
 <!-- ═══════════════════════ TELA RESULTADO ═══════════════════ -->
-<div id="screen-result" class="screen d-none">
-  <div class="text-center">
-    <div id="result-title" class="orbitron" style="font-size:clamp(1.6rem,6vw,2.8rem);font-weight:900;margin-bottom:.5rem;"></div>
-    <div class="d-flex align-items-center justify-content-center gap-3 mb-4" style="font-size:4rem;font-weight:900;font-family:'Orbitron',sans-serif;">
-      <span class="text-blue" id="res-score-blue">0</span>
-      <span class="text-muted" style="font-size:2rem;">×</span>
-      <span class="text-red" id="res-score-red">0</span>
+<div id="screen-result" class="screen zine-screen d-none">
+  <section class="result box note-paper" aria-labelledby="result-title">
+    <h1 id="result-title"></h1>
+    <div class="result-score">
+      <span id="res-score-blue">0</span>
+      <span class="x" aria-hidden="true">×</span>
+      <span id="res-score-red">0</span>
     </div>
-    <div id="result-sub" class="rajdhani text-muted mb-5" style="font-size:1.1rem;"></div>
-    <button id="btn-restart" class="btn-action">↩ VOLTAR AO LOBBY</button>
-    <p id="restart-hint" class="text-muted rajdhani mt-2 mb-0" style="font-size:.9rem;"></p>
-  </div>
+    <p id="result-sub"></p>
+    <button id="btn-restart" class="btn" type="button">Voltar ao lobby</button>
+    <p id="restart-hint"></p>
+  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
