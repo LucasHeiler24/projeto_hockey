@@ -244,3 +244,48 @@ test('gol no campo azul conta para o vermelho', () => {
   assert.equal(lastOf(host, 'goal').scorer, 1);
   assert.equal(room.world.serveDir, 1, 'saída para o azul, que sofreu o gol');
 });
+
+test('o servidor emite exatamente ~60 estados por segundo, sem acelerar', async () => {
+  const room = new RoomManager().create();
+  const host = fakeClient();
+  room.addClient(host);
+  room.joinSlot(host, 0, 'Ana');
+  room.startGame(host);
+  room.countdownEnd = Date.now();   // pula a contagem: queremos medir a partida
+
+  const before = host.sent.filter(m => m.type === 'state').length;
+  await new Promise(r => setTimeout(r, 2000));
+  const states = host.sent.filter(m => m.type === 'state').length - before;
+  room.stopLoop();
+
+  // 2 s a 60 Hz = 120 estados. O loop antigo (setInterval) dava ~123.
+  assert.ok(states >= 112 && states <= 121, `esperado ~120 estados em 2 s, veio ${states}`);
+});
+
+test('cada estado leva o carimbo de tempo e coordenadas arredondadas', () => {
+  const room = new RoomManager().create();
+  const host = fakeClient();
+  room.addClient(host);
+  room.joinSlot(host, 0, 'Ana');
+  room.startGame(host);
+  room.stopLoop();
+  room.world.puck.x = 123.456789;
+
+  const snap = room.stateSnapshot(1000);
+  assert.equal(snap.t, 1000);
+  assert.equal(snap.puck.x, 123.5);
+  for (const b of snap.bots) assert.equal(b.x, Math.round(b.x * 10) / 10);
+});
+
+test('parar o loop dentro de um passo não agenda outro', async () => {
+  const room = new RoomManager().create();
+  const host = fakeClient();
+  room.addClient(host);
+  room.joinSlot(host, 0, 'Ana');
+  room.startGame(host);
+  room.endGame();
+  const count = host.sent.length;
+  await new Promise(r => setTimeout(r, 100));
+  assert.equal(host.sent.length, count, 'nenhum estado depois do fim da partida');
+  assert.equal(room.loop, null);
+});
