@@ -10,6 +10,9 @@ const physics = require('./physics');
 
 const WS_OPEN = 1;
 const ACTIVE_STATES = new Set(['playing', 'overtime', 'countdown']);
+const MAX_CATCH_UP_STEPS = 5;   // se o processo travar, não tenta recuperar mais que isso de uma vez
+
+const round1 = (v) => Math.round(v * 10) / 10;
 
 class Room {
   /**
@@ -30,7 +33,10 @@ class Room {
     this.timeLeft = C.MATCH_MS;
     this.goldenGoal = false;
 
-    this.loop = null;
+    this.loop = null;          // timer do próximo passo
+    this.running = false;
+    this.nextStepAt = 0;       // relógio monotônico (performance.now) do próximo passo
+    this.emitState = true;     // falso nos passos de recuperação: só o último estado vai para a rede
     this.lastTick = 0;
     this.goalPause = false;
     this.goalPauseEnd = 0;
@@ -110,17 +116,23 @@ class Room {
     this.broadcast(this.lobbySnapshot());
   }
 
-  stateSnapshot() {
+  broadcastState(now) {
+    if (this.emitState) this.broadcast(this.stateSnapshot(now));
+  }
+
+  /** @param {number} [now] Date.now() do passo que gerou o estado */
+  stateSnapshot(now = Date.now()) {
     const { puck, bots } = this.world;
     return {
       type: 'state',
+      t: now,                  // carimbo usado pelo cliente para interpolar
       gameState: this.gameState,
       score: [...this.score],
-      timeLeft: Math.max(0, this.timeLeft),
+      timeLeft: Math.max(0, Math.round(this.timeLeft)),
       goldenGoal: this.goldenGoal,
-      puck: { x: puck.x, y: puck.y },
-      bots: bots.map(b => ({ id: b.id, team: b.team, x: b.x, y: b.y })),
-      countdown: this.countdownActive ? Math.max(0, this.countdownEnd - Date.now()) : 0,
+      puck: { x: round1(puck.x), y: round1(puck.y) },
+      bots: bots.map(b => ({ id: b.id, team: b.team, x: round1(b.x), y: round1(b.y) })),
+      countdown: this.countdownActive ? Math.max(0, this.countdownEnd - now) : 0,
     };
   }
 
@@ -170,8 +182,7 @@ class Room {
     this.beginCountdown(now, C.START_COUNTDOWN_MS);
     this.lastTick = now;
 
-    this.stopLoop();
-    this.loop = setInterval(() => this.tick(), C.TICK_MS);
+    this.startLoop();
     this.broadcast({ type: 'start', score: [...this.score], timeLeft: this.timeLeft });
     return null;
   }
@@ -200,8 +211,39 @@ class Room {
     this.gameState = 'countdown';
   }
 
+  /**
+   * Loop de passo fixo sem deriva: agenda cada passo pelo horário ideal
+   * (nextStepAt += TICK_MS) em vez de "TICK_MS depois do anterior". Assim a
+   * partida roda a exatamente 60 passos/s e não acelera nem desacelera
+   * conforme a imprecisão do timer.
+   */
+  startLoop() {
+    this.stopLoop();
+    this.running = true;
+    this.nextStepAt = performance.now();
+    const step = () => {
+      if (!this.running) return;
+      const mono = performance.now();
+      const wall = Date.now();
+      const due = Math.min(MAX_CATCH_UP_STEPS, Math.floor((mono - this.nextStepAt) / C.TICK_MS) + 1);
+      for (let k = 0; k < due; k++) {
+        // horário ideal deste passo: estados igualmente espaçados mesmo com timer impreciso
+        const stepWall = wall - (mono - this.nextStepAt);
+        this.emitState = k === due - 1;
+        this.tick(round1(stepWall));
+        this.emitState = true;
+        if (!this.running) return;          // a partida pode terminar dentro do tick
+        this.nextStepAt += C.TICK_MS;
+      }
+      if (mono - this.nextStepAt > C.TICK_MS) this.nextStepAt = mono + C.TICK_MS;   // atraso grande: recomeça
+      this.loop = setTimeout(step, Math.max(0, this.nextStepAt - performance.now()));
+    };
+    this.loop = setTimeout(step, 0);
+  }
+
   stopLoop() {
-    if (this.loop) { clearInterval(this.loop); this.loop = null; }
+    this.running = false;
+    if (this.loop) { clearTimeout(this.loop); this.loop = null; }
   }
 
   tick(now = Date.now()) {
@@ -212,7 +254,7 @@ class Room {
         this.gameState = this.goldenGoal ? 'overtime' : 'playing';
         this.lastTick = now;   // a contagem não consome o relógio da partida
       }
-      this.broadcast(this.stateSnapshot());
+      this.broadcastState(now);
       return;
     }
 
@@ -221,7 +263,7 @@ class Room {
         this.goalPause = false;
         this.beginCountdown(now, C.RESUME_COUNTDOWN_MS);
       }
-      this.broadcast(this.stateSnapshot());
+      this.broadcastState(now);
       return;
     }
 
@@ -240,7 +282,7 @@ class Room {
       this.goalPause = true;
       this.goalPauseEnd = now + C.GOAL_PAUSE_MS;
       this.gameState = 'goal_pause';
-      this.broadcast(this.stateSnapshot());
+      this.broadcastState(now);
       return;
     }
 
@@ -258,7 +300,7 @@ class Room {
     }
 
     this.lastTick = now;
-    this.broadcast(this.stateSnapshot());
+    this.broadcastState(now);
   }
 
   endGame() {

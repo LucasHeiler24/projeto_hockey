@@ -47,27 +47,94 @@ function roomLink(code) {
 
 // ─── Teclado ──────────────────────────────────────────────────────────────────
 const keys = { up: false, down: false, left: false, right: false };
+const KEYMAP = {
+  ArrowUp: 'up',    w: 'up',    W: 'up',
+  ArrowDown: 'down', s: 'down', S: 'down',
+  ArrowLeft: 'left', a: 'left', A: 'left',
+  ArrowRight: 'right', d: 'right', D: 'right',
+};
 const isTyping = (e) => e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
-document.addEventListener('keydown', e => {
-  if (isTyping(e)) return;
-  if (['ArrowUp','w','W'].includes(e.key))    { keys.up    = true; e.preventDefault(); }
-  if (['ArrowDown','s','S'].includes(e.key))  { keys.down  = true; e.preventDefault(); }
-  if (['ArrowLeft','a','A'].includes(e.key))  { keys.left  = true; e.preventDefault(); }
-  if (['ArrowRight','d','D'].includes(e.key)) { keys.right = true; e.preventDefault(); }
-});
-document.addEventListener('keyup', e => {
-  if (['ArrowUp','w','W'].includes(e.key))    keys.up    = false;
-  if (['ArrowDown','s','S'].includes(e.key))  keys.down  = false;
-  if (['ArrowLeft','a','A'].includes(e.key))  keys.left  = false;
-  if (['ArrowRight','d','D'].includes(e.key)) keys.right = false;
-});
+const INPUT_RESEND_MS = 100;   // reenvio de segurança; a mudança de tecla vai na hora
 
-setInterval(() => {
+function sendInput() {
   if (mySlot !== null && ws.readyState === 1 &&
       (gameState === 'playing' || gameState === 'overtime' || gameState === 'countdown')) {
     ws.send(JSON.stringify({ type: 'input', keys: { ...keys } }));
   }
-}, 50);
+}
+
+function setKey(e, pressed) {
+  const k = KEYMAP[e.key];
+  if (!k) return;
+  if (pressed && isTyping(e)) return;
+  if (pressed) e.preventDefault();
+  if (keys[k] === pressed) return;   // ignora a repetição automática do teclado
+  keys[k] = pressed;
+  sendInput();
+}
+
+document.addEventListener('keydown', e => setKey(e, true));
+document.addEventListener('keyup',   e => setKey(e, false));
+window.addEventListener('blur', () => {   // evita robô "preso" andando ao trocar de janela
+  for (const k of Object.keys(keys)) keys[k] = false;
+  sendInput();
+});
+setInterval(sendInput, INPUT_RESEND_MS);
+
+// ─── Interpolação de estados ──────────────────────────────────────────────────
+// O servidor manda o estado 60x/s com o carimbo `t`. Em vez de desenhar cada
+// mensagem quando ela chega (o que gera trancos quando duas caem no mesmo quadro
+// da tela), guardamos os estados e desenhamos a cada quadro uma posição
+// interpolada um pouco no passado, onde sempre existem dois estados conhecidos.
+const INTERP_DELAY_MS = 50;
+const SNAP_DISTANCE   = 120;   // saltos maiores (reposição após gol) não são interpolados
+const snapshots = [];
+let clockOffset = null;        // performance.now() − t do servidor
+
+function resetSnapshots() { snapshots.length = 0; }
+
+function pushSnapshot(msg) {
+  const recv = performance.now();
+  if (typeof msg.t === 'number') {
+    const off = recv - msg.t;
+    // o menor atraso visto é a melhor estimativa; sobe devagar para acompanhar deriva do relógio
+    if (clockOffset === null || off < clockOffset) clockOffset = off;
+    else clockOffset += (off - clockOffset) * 0.02;
+  }
+  snapshots.push(msg);
+  if (snapshots.length > 120) snapshots.splice(0, snapshots.length - 120);
+}
+
+function lerpPoint(a, b, f) {
+  if (Math.abs(b.x - a.x) > SNAP_DISTANCE || Math.abs(b.y - a.y) > SNAP_DISTANCE) return { x: b.x, y: b.y };
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+}
+
+function interpolatedState() {
+  const n = snapshots.length;
+  if (n === 0) return null;
+  const latest = snapshots[n - 1];
+  if (clockOffset === null || n === 1 || typeof latest.t !== 'number') return latest;
+
+  const renderT = performance.now() - clockOffset - INTERP_DELAY_MS;
+  if (renderT >= latest.t) return latest;
+
+  let i = n - 1;
+  while (i > 0 && snapshots[i - 1].t > renderT) i--;
+  if (i === 0) return snapshots[0];
+
+  const a = snapshots[i - 1], b = snapshots[i];
+  if (i > 2) snapshots.splice(0, i - 2);   // descarta o que já passou
+  const f = Math.min(1, Math.max(0, (renderT - a.t) / Math.max(1, b.t - a.t)));
+  return {
+    ...b,
+    puck: lerpPoint(a.puck, b.puck, f),
+    bots: b.bots.map((bot, k) => {
+      const prev = a.bots[k];
+      return prev ? { ...bot, ...lerpPoint(prev, bot, f) } : bot;
+    }),
+  };
+}
 
 // ─── WebSocket handlers ───────────────────────────────────────────────────────
 ws.addEventListener('message', e => {
@@ -87,6 +154,7 @@ ws.addEventListener('message', e => {
       break;
 
     case 'room_joined':
+      resetSnapshots();
       roomCode = msg.code;
       mySlot = null; myTeam = null;
       slotNames.fill(null);
@@ -118,6 +186,7 @@ ws.addEventListener('message', e => {
       break;
 
     case 'start':
+      resetSnapshots();
       gameState = 'countdown';
       document.getElementById('hud-status').textContent = '';
       showScreen('game');
@@ -127,9 +196,9 @@ ws.addEventListener('message', e => {
     case 'state':
       gameState = msg.gameState;
       lastState = msg;
+      pushSnapshot(msg);   // o desenho acontece no ritmo da tela (requestAnimationFrame)
       if (currentScreen !== 'game') showScreen('game');   // quem entrou com a partida em andamento assiste
       updateHUD(msg.score, msg.timeLeft, msg.goldenGoal);
-      renderFrame(msg);
       break;
 
     case 'goal':
@@ -224,19 +293,27 @@ function updateMyRobotLabel() {
   el.textContent = `${myName} — ${teamName} · Robô ${mySlot + 1}`;
 }
 
+function setText(id, value) {
+  const el = document.getElementById(id);
+  const text = String(value);
+  if (el.textContent !== text) el.textContent = text;
+  return el;
+}
+
+function setColor(el, color) {
+  if (el.style.color !== color) el.style.color = color;
+}
+
 function updateHUD(score, timeLeft, golden) {
-  document.getElementById('score-blue').textContent = score[0];
-  document.getElementById('score-red').textContent  = score[1];
-  const timer = document.getElementById('hud-timer');
+  setText('score-blue', score[0]);
+  setText('score-red',  score[1]);
   if (golden) {
-    timer.textContent = 'GOLDEN';
-    timer.style.color = 'var(--gold)';
+    setColor(setText('hud-timer', 'GOLDEN'), 'var(--gold)');
   } else {
     const ms = Math.max(0, timeLeft);
     const m  = Math.floor(ms / 60000);
     const s  = Math.floor((ms % 60000) / 1000);
-    timer.textContent = `${m}:${String(s).padStart(2,'0')}`;
-    timer.style.color = ms < 15000 ? 'var(--red)' : '#fff';
+    setColor(setText('hud-timer', `${m}:${String(s).padStart(2,'0')}`), ms < 15000 ? 'var(--red)' : '#fff');
   }
 }
 
@@ -298,8 +375,7 @@ function renderFrame(state) {
   if (!cfg) return;
   const { W, H, GOAL_W, GOAL_X0, GOAL_X1, PUCK_R, BOT_R } = cfg;
 
-  ctx.clearRect(0, 0, W, H);
-  drawArena(W, H, GOAL_W, GOAL_X0, GOAL_X1);
+  ctx.drawImage(arenaImage(W, H, GOAL_W, GOAL_X0, GOAL_X1), 0, 0);
 
   // Contagem regressiva
   if (state.countdown > 0 || state.gameState === 'countdown') {
@@ -327,7 +403,19 @@ function renderFrame(state) {
 }
 
 // ── Arena ─────────────────────────────────────────────────────────────────────
-function drawArena(W, H, GOAL_W, GX0, GX1) {
+// A arena não muda durante a partida: desenha uma vez num canvas fora da tela
+let arenaCache = null;
+function arenaImage(W, H, GOAL_W, GX0, GX1) {
+  if (!arenaCache || arenaCache.width !== W || arenaCache.height !== H) {
+    arenaCache = document.createElement('canvas');
+    arenaCache.width = W;
+    arenaCache.height = H;
+    drawArena(arenaCache.getContext('2d'), W, H, GOAL_W, GX0, GX1);
+  }
+  return arenaCache;
+}
+
+function drawArena(ctx, W, H, GOAL_W, GX0, GX1) {
   // Fundo gradiente
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0,   '#123c4a');
@@ -523,10 +611,11 @@ function drawRobot(bot, R, puckState) {
   ctx.closePath(); ctx.fill();
 
   // LED verde (lado direito)
+  // brilho feito com um círculo translúcido: shadowBlur é caro a cada quadro
+  ctx.fillStyle = 'rgba(0,255,136,.28)';
+  ctx.beginPath(); ctx.arc(R-8, -h+6, 5.5, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#00ff88';
-  ctx.shadowColor = '#00ff88'; ctx.shadowBlur = 6;
   ctx.beginPath(); ctx.arc(R-8, -h+6, 2.5, 0, Math.PI*2); ctx.fill();
-  ctx.shadowBlur = 0;
 
   ctx.restore();
 
@@ -628,5 +717,14 @@ document.getElementById('btn-restart').addEventListener('click', () => {
 // Pré-preenche o código quando a página abre com ?sala=
 const urlCode = roomFromUrl();
 if (urlCode) inputRoomCode.value = urlCode;
+
+// ─── Loop de desenho no ritmo da tela ─────────────────────────────────────────
+function frame() {
+  requestAnimationFrame(frame);
+  if (currentScreen !== 'game' || !cfg) return;
+  const state = interpolatedState();
+  if (state) renderFrame(state);
+}
+requestAnimationFrame(frame);
 
 })();
