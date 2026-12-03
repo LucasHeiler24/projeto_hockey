@@ -81,59 +81,18 @@ window.addEventListener('blur', () => {   // evita robô "preso" andando ao troc
 });
 setInterval(sendInput, INPUT_RESEND_MS);
 
-// ─── Interpolação de estados ──────────────────────────────────────────────────
-// O servidor manda o estado 60x/s com o carimbo `t`. Em vez de desenhar cada
-// mensagem quando ela chega (o que gera trancos quando duas caem no mesmo quadro
-// da tela), guardamos os estados e desenhamos a cada quadro uma posição
-// interpolada um pouco no passado, onde sempre existem dois estados conhecidos.
-const INTERP_DELAY_MS = 50;
-const SNAP_DISTANCE   = 120;   // saltos maiores (reposição após gol) não são interpolados
-const snapshots = [];
-let clockOffset = null;        // performance.now() − t do servidor
+// ─── Estados da partida (ver netcode.js) ──────────────────────────────────────
+// O servidor manda o estado 60x/s com o carimbo `t`. O desenho acontece no ritmo
+// da tela (requestAnimationFrame) usando estados interpolados, extrapolados durante
+// pausas da rede e suavizados na correção.
+const net = HockeyNet.createSnapshotBuffer();
+const smoother = HockeyNet.createSmoother();
 
-function resetSnapshots() { snapshots.length = 0; }
-
-function pushSnapshot(msg) {
-  const recv = performance.now();
-  if (typeof msg.t === 'number') {
-    const off = recv - msg.t;
-    // o menor atraso visto é a melhor estimativa; sobe devagar para acompanhar deriva do relógio
-    if (clockOffset === null || off < clockOffset) clockOffset = off;
-    else clockOffset += (off - clockOffset) * 0.02;
-  }
-  snapshots.push(msg);
-  if (snapshots.length > 120) snapshots.splice(0, snapshots.length - 120);
-}
-
-function lerpPoint(a, b, f) {
-  if (Math.abs(b.x - a.x) > SNAP_DISTANCE || Math.abs(b.y - a.y) > SNAP_DISTANCE) return { x: b.x, y: b.y };
-  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-}
-
+function resetSnapshots() { net.reset(); smoother.reset(); }
+function pushSnapshot(msg) { net.push(msg, performance.now()); }
 function interpolatedState() {
-  const n = snapshots.length;
-  if (n === 0) return null;
-  const latest = snapshots[n - 1];
-  if (clockOffset === null || n === 1 || typeof latest.t !== 'number') return latest;
-
-  const renderT = performance.now() - clockOffset - INTERP_DELAY_MS;
-  if (renderT >= latest.t) return latest;
-
-  let i = n - 1;
-  while (i > 0 && snapshots[i - 1].t > renderT) i--;
-  if (i === 0) return snapshots[0];
-
-  const a = snapshots[i - 1], b = snapshots[i];
-  if (i > 2) snapshots.splice(0, i - 2);   // descarta o que já passou
-  const f = Math.min(1, Math.max(0, (renderT - a.t) / Math.max(1, b.t - a.t)));
-  return {
-    ...b,
-    puck: lerpPoint(a.puck, b.puck, f),
-    bots: b.bots.map((bot, k) => {
-      const prev = a.bots[k];
-      return prev ? { ...bot, ...lerpPoint(prev, bot, f) } : bot;
-    }),
-  };
+  const now = performance.now();
+  return smoother.apply(net.sample(now), now);
 }
 
 // ─── WebSocket handlers ───────────────────────────────────────────────────────
@@ -150,6 +109,7 @@ ws.addEventListener('message', e => {
 
     case 'config':
       cfg = msg;
+      net.setField({ W: cfg.W, H: cfg.H, PUCK_R: cfg.PUCK_R, BOT_R: cfg.BOT_R });
       initCanvas();
       break;
 

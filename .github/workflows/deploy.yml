@@ -30,7 +30,7 @@ jobs:
 
       - name: Syntax check
         run: |
-          for f in backend/server.js backend/game/*.js public/game.js; do node --check "$f"; done
+          for f in backend/server.js backend/game/*.js public/netcode.js public/game.js; do node --check "$f"; done
 
       - name: Unit tests
         working-directory: backend
