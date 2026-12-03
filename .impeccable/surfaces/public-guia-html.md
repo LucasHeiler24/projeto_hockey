@@ -11,7 +11,7 @@ Scope: two Read-mode pages served next to the game, `public/guia.html` (primary)
 
 Audience and job: the class and its professors who need to start a match fast and find a rule; outside visitors (evaluators, other classes, Católica SC community) who need to understand the project and see who built it. Equal weight.
 
-Action: open the game ("Jogar agora" → `/`). Proof/content: real game flow, real rules from the running server, the 49 student names supplied by the professor, Mirian Bernadete Bertoldi Oberziner (coordenadora da extensão) and Luiz Almeida Junior (professor do PAC), code base by Lucas Heiler. Constraints: Católica SC palette and Montserrat/Poppins are binding; no personal data beyond names; course/discipline/semester still unknown and must not be invented.
+Action: open the game ("Jogar agora" → `/`). Proof/content: real game flow, real rules from the running server, the 35 student names supplied by the professor, Mirian Bernadete Bertoldi Oberziner (coordenadora da extensão) and Luiz Almeida Junior (professor do PAC), code base by Lucas Heiler. Constraints: Católica SC palette and Montserrat/Poppins are binding; no personal data beyond names; course/discipline/semester still unknown and must not be invented.
 
 ## Direction contract
 
