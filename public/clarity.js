@@ -3,7 +3,7 @@
    Não carrega com o ID vazio nem rodando local, para não sujar os dados. */
 (function () {
   'use strict';
-  var CLARITY_ID = '';
+  var CLARITY_ID = 'znau5hljz0';
 
   var host = location.hostname;
   if (!CLARITY_ID || host === 'localhost' || host === '127.0.0.1') return;
