@@ -78,7 +78,7 @@ html, body { height: 100%; overflow: hidden; }
 /* divisória rabiscada entre vagas, como fundo da própria linha */
 .slot-row + .slot-row { background: var(--squiggle-soft) left top / 100% 8px no-repeat; }
 .slot-row.mine { background: var(--swipe-svg) center / 100% 86% no-repeat; }
-.slot-row.mine + .slot-row, .slot-row + .slot-row.mine { background: var(--squiggle-soft) left top / 100% 8px no-repeat, var(--swipe-svg) center / 100% 86% no-repeat; }
+.slot-row + .slot-row.mine { background: var(--squiggle-soft) left top / 100% 8px no-repeat, var(--swipe-svg) center / 100% 86% no-repeat; }
 .snum { font: 800 .85rem/1 var(--button); letter-spacing: .06em; color: var(--ink-soft); min-width: 38px; }
 .sname { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btn-slot {
