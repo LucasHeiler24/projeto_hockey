@@ -209,3 +209,38 @@ test('entrada de teclado é sanitizada e só vale durante a partida', () => {
   room.setInput(host, { up: 1, left: 'x', hack: true });
   assert.deepEqual(room.world.inputs[0], { up: true, down: false, left: true, right: false });
 });
+
+test('gol no campo vermelho conta para o azul e a saída vai para o vermelho', () => {
+  const room = new RoomManager().create();
+  const host = fakeClient();
+  room.addClient(host);
+  room.joinSlot(host, 0, 'Ana');
+  room.startGame(host);
+  room.stopLoop();
+  room.tick(room.countdownEnd);
+  assert.equal(room.gameState, 'playing');
+
+  Object.assign(room.world.puck, { x: 300, y: 5, vx: 0, vy: -10 });
+  room.tick(room.countdownEnd + 16);
+
+  assert.deepEqual(room.score, [1, 0]);
+  assert.equal(lastOf(host, 'goal').scorer, 0);
+  assert.equal(room.world.serveDir, -1, 'saída para o vermelho, que sofreu o gol');
+});
+
+test('gol no campo azul conta para o vermelho', () => {
+  const room = new RoomManager().create();
+  const host = fakeClient();
+  room.addClient(host);
+  room.joinSlot(host, 3, 'Rui');
+  room.startGame(host);
+  room.stopLoop();
+  room.tick(room.countdownEnd);
+
+  Object.assign(room.world.puck, { x: 300, y: 795, vx: 0, vy: 10 });
+  room.tick(room.countdownEnd + 16);
+
+  assert.deepEqual(room.score, [0, 1]);
+  assert.equal(lastOf(host, 'goal').scorer, 1);
+  assert.equal(room.world.serveDir, 1, 'saída para o azul, que sofreu o gol');
+});

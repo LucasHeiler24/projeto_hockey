@@ -159,11 +159,14 @@ function updateAIBot(puck, bot, slot) {
   moveBot(bot, tx, ty, spd);
 }
 
-/** Retorna o time que marcou (0 azul, 1 vermelho) ou -1. */
+/**
+ * Retorna o time que MARCOU (0 azul, 1 vermelho) ou -1.
+ * O azul defende o gol de baixo e ataca para cima; o vermelho, o contrário.
+ */
 function checkGoal(puck) {
   const inGoalX = puck.x > GOAL_X0 + 4 && puck.x < GOAL_X1 - 4;
-  if (inGoalX && puck.y < 2)     return 1;   // entrou no gol de cima
-  if (inGoalX && puck.y > H - 2) return 0;   // entrou no gol de baixo
+  if (inGoalX && puck.y < 2)     return 0;   // gol de cima (defendido pelo vermelho) → ponto do azul
+  if (inGoalX && puck.y > H - 2) return 1;   // gol de baixo (defendido pelo azul) → ponto do vermelho
   return -1;
 }
 

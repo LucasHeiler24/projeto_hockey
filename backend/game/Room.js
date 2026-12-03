@@ -234,6 +234,7 @@ class Room {
       this.score[scorer]++;
       this.broadcast({ type: 'goal', scorer, score: [...this.score] });
       const decided = this.goldenGoal;
+      // A saída de bola vai para quem sofreu o gol
       physics.resetEntities(this.world, scorer !== 0);
       if (decided) { this.endGame(); return; }
       this.goalPause = true;
