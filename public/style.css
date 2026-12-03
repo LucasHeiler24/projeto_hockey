@@ -173,3 +173,45 @@ kbd {
   .hud-side { font-size: 1.7rem; }
   #hud-timer { font-size: 1.5rem !important; }
 }
+
+/* ── Tela inicial / salas ────────────────────── */
+.home-wrap { max-width: 440px; }
+
+.home-card {
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.home-card-title {
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: var(--teal); margin-bottom: .35rem;
+}
+.room-code-input {
+  font-family: 'Orbitron', sans-serif; letter-spacing: .3em; text-transform: uppercase;
+  text-align: center; min-width: 0;
+}
+.room-code-input::placeholder { letter-spacing: .12em; color: var(--muted); }
+
+.room-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: .75rem 0 .5rem;
+}
+.room-label { font-size: .58rem; letter-spacing: .14em; color: var(--muted); }
+.room-code  { font-size: 1.5rem; font-weight: 900; letter-spacing: .22em; color: var(--gold); line-height: 1.1; }
+
+.btn-ghost {
+  font-family: 'Orbitron', sans-serif; font-size: .62rem; font-weight: 700; letter-spacing: .08em;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 12px; cursor: pointer;
+  transition: border-color .12s, color .12s;
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+.msg-line { min-height: 1.4rem; font-size: 1rem; }

@@ -5,8 +5,17 @@
 const WS_PROTO = location.protocol === 'https:' ? 'wss' : 'ws';
 const ws = new WebSocket(`${WS_PROTO}://${location.host}`);
 
+function send(obj) {
+  if (ws.readyState !== 1) { showMsg('Conectando ao servidor…', 'gold'); return false; }
+  ws.send(JSON.stringify(obj));
+  return true;
+}
+
 // ─── Estado ───────────────────────────────────────────────────────────────────
 let cfg       = null;   // config vinda do servidor
+let clientId  = null;
+let roomCode  = null;
+let hostId    = null;
 let mySlot    = null;
 let myTeam    = null;
 let myName    = null;
@@ -14,10 +23,33 @@ let pending   = null;   // slot pendente no modal
 let gameState = 'lobby';
 let lastState = null;
 let flashTimer = null;
+let currentScreen = 'home';
+const slotNames = new Array(6).fill(null);   // nomes usados nos rótulos dos robôs
+
+const isHost = () => clientId !== null && clientId === hostId;
+
+// ─── Sala na URL (?sala=CODIGO) ───────────────────────────────────────────────
+function roomFromUrl() {
+  const code = new URLSearchParams(location.search).get('sala');
+  return code ? code.trim().toUpperCase() : null;
+}
+
+function setRoomInUrl(code) {
+  const url = new URL(location.href);
+  if (code) url.searchParams.set('sala', code);
+  else url.searchParams.delete('sala');
+  history.replaceState(null, '', url);
+}
+
+function roomLink(code) {
+  return `${location.origin}${location.pathname}?sala=${encodeURIComponent(code)}`;
+}
 
 // ─── Teclado ──────────────────────────────────────────────────────────────────
 const keys = { up: false, down: false, left: false, right: false };
+const isTyping = (e) => e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
 document.addEventListener('keydown', e => {
+  if (isTyping(e)) return;
   if (['ArrowUp','w','W'].includes(e.key))    { keys.up    = true; e.preventDefault(); }
   if (['ArrowDown','s','S'].includes(e.key))  { keys.down  = true; e.preventDefault(); }
   if (['ArrowLeft','a','A'].includes(e.key))  { keys.left  = true; e.preventDefault(); }
@@ -42,15 +74,42 @@ ws.addEventListener('message', e => {
   let msg; try { msg = JSON.parse(e.data); } catch { return; }
 
   switch (msg.type) {
+    case 'welcome': {
+      clientId = msg.clientId;
+      const code = roomFromUrl();
+      if (code) send({ type: 'join_room', code });
+      break;
+    }
+
     case 'config':
       cfg = msg;
       initCanvas();
       break;
 
+    case 'room_joined':
+      roomCode = msg.code;
+      mySlot = null; myTeam = null;
+      slotNames.fill(null);
+      setRoomInUrl(roomCode);
+      document.getElementById('room-code').textContent = roomCode;
+      updateMyRobotLabel();
+      showScreen('lobby');
+      break;
+
+    case 'room_left':
+      roomCode = null; hostId = null;
+      mySlot = null; myTeam = null;
+      gameState = 'lobby';
+      setRoomInUrl(null);
+      showScreen('home');
+      break;
+
     case 'lobby':
       gameState = msg.gameState;
-      showScreen('lobby');
-      updateLobby(msg.slots);
+      hostId = msg.hostId;
+      msg.slots.forEach(s => { slotNames[s.slot] = s.occupied ? s.name : null; });
+      updateLobby(msg);
+      if (gameState === 'lobby') showScreen('lobby');
       break;
 
     case 'joined':
@@ -60,6 +119,7 @@ ws.addEventListener('message', e => {
 
     case 'start':
       gameState = 'countdown';
+      document.getElementById('hud-status').textContent = '';
       showScreen('game');
       updateHUD(msg.score, msg.timeLeft, false);
       break;
@@ -67,6 +127,7 @@ ws.addEventListener('message', e => {
     case 'state':
       gameState = msg.gameState;
       lastState = msg;
+      if (currentScreen !== 'game') showScreen('game');   // quem entrou com a partida em andamento assiste
       updateHUD(msg.score, msg.timeLeft, msg.goldenGoal);
       renderFrame(msg);
       break;
@@ -85,39 +146,43 @@ ws.addEventListener('message', e => {
       break;
 
     case 'error':
-      showLobbyMsg(msg.text, 'red');
+      if (currentScreen === 'home' && roomFromUrl() && !roomCode) setRoomInUrl(null);
+      showMsg(msg.text, 'red');
       break;
   }
 });
 
 ws.addEventListener('close', () => {
-  showLobbyMsg('Conexão perdida. Recarregue.', 'red');
+  showMsg('Conexão perdida. Recarregue a página.', 'red');
 });
 
 // ─── Telas ────────────────────────────────────────────────────────────────────
 function showScreen(name) {
-  ['lobby','game','result'].forEach(s =>
+  currentScreen = name;
+  ['home','lobby','game','result'].forEach(s =>
     document.getElementById(`screen-${s}`).classList.toggle('d-none', s !== name)
   );
 }
 
-function showLobbyMsg(text, color = 'teal') {
-  const el = document.getElementById('lobby-msg');
+let msgTimer = null;
+function showMsg(text, color = 'teal') {
+  const id = currentScreen === 'home' ? 'home-msg' : 'lobby-msg';
+  const el = document.getElementById(id);
   el.textContent = text;
   el.style.color = color === 'red' ? 'var(--red)' : color === 'gold' ? 'var(--gold)' : 'var(--teal)';
-  setTimeout(() => { el.textContent = ''; }, 4000);
+  if (msgTimer) clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { el.textContent = ''; }, 4000);
 }
 
-function updateLobby(slots) {
-  let any = false;
-  slots.forEach(s => {
+function updateLobby(lobby) {
+  lobby.slots.forEach(s => {
     const div = document.getElementById(`slot-${s.slot}`);
     if (!div) return;
     const nameEl = div.querySelector('.sname');
     const btn    = div.querySelector('button');
     if (s.occupied) {
-      nameEl.textContent = s.name;
-      nameEl.style.color = s.slot < 3 ? 'var(--blue)' : 'var(--red)';
+      nameEl.textContent = s.name + (s.isHost ? ' ★' : '');
+      nameEl.style.color = s.team === 0 ? 'var(--blue)' : 'var(--red)';
       btn.textContent = s.slot === mySlot ? '✓ Você' : 'Ocupado';
       btn.disabled    = s.slot !== mySlot;
       div.classList.toggle('mine', s.slot === mySlot);
@@ -127,44 +192,60 @@ function updateLobby(slots) {
       btn.textContent    = 'Entrar';
       btn.disabled       = false;
       div.classList.remove('mine');
-      any = true;
     }
   });
-  const hasPlayer = slots.some(s => s.occupied);
+
+  const people = lobby.players === 1 ? '1 pessoa na sala' : `${lobby.players} pessoas na sala`;
+  document.getElementById('room-info').textContent =
+    `${people} · ${isHost() ? 'você é o anfitrião ★' : 'compartilhe o código e escolham seus times'}`;
+
+  const hasPlayer = lobby.slots.some(s => s.occupied);
   const btn = document.getElementById('btn-start');
-  btn.disabled = !hasPlayer;
-  document.getElementById('start-hint').textContent = hasPlayer
-    ? 'Todos prontos? Clique para iniciar!'
-    : 'Ocupe pelo menos 1 slot para iniciar';
+  btn.disabled = !hasPlayer || !isHost();
+  document.getElementById('start-hint').textContent =
+    !isHost()  ? 'Aguardando o anfitrião ★ iniciar a partida' :
+    hasPlayer  ? 'Todos prontos? Clique para iniciar!' :
+                 'Ocupe pelo menos 1 slot para iniciar';
+
+  updateResultControls();
+}
+
+function updateResultControls() {
+  const btn = document.getElementById('btn-restart');
+  btn.disabled = !isHost();
+  document.getElementById('restart-hint').textContent =
+    isHost() ? '' : 'Aguardando o anfitrião ★ voltar para o lobby';
 }
 
 function updateMyRobotLabel() {
-  if (mySlot === null) return;
+  const el = document.getElementById('my-robot');
+  if (mySlot === null) { el.textContent = 'ninguém (assistindo)'; return; }
   const teamName = myTeam === 0 ? '🔵 Time Azul' : '🔴 Time Vermelho';
-  document.getElementById('my-robot').textContent =
-    `${myName} — ${teamName} · Robô ${mySlot + 1}`;
+  el.textContent = `${myName} — ${teamName} · Robô ${mySlot + 1}`;
 }
 
 function updateHUD(score, timeLeft, golden) {
   document.getElementById('score-blue').textContent = score[0];
   document.getElementById('score-red').textContent  = score[1];
+  const timer = document.getElementById('hud-timer');
   if (golden) {
-    document.getElementById('hud-timer').textContent = 'GOLDEN';
-    document.getElementById('hud-timer').style.color = 'var(--gold)';
+    timer.textContent = 'GOLDEN';
+    timer.style.color = 'var(--gold)';
   } else {
     const ms = Math.max(0, timeLeft);
     const m  = Math.floor(ms / 60000);
     const s  = Math.floor((ms % 60000) / 1000);
-    document.getElementById('hud-timer').textContent = `${m}:${String(s).padStart(2,'0')}`;
-    document.getElementById('hud-timer').style.color = ms < 15000 ? 'var(--red)' : '#fff';
+    timer.textContent = `${m}:${String(s).padStart(2,'0')}`;
+    timer.style.color = ms < 15000 ? 'var(--red)' : '#fff';
   }
 }
 
 function showGoalFlash(scorer) {
   const el  = document.getElementById('goal-flash');
   const txt = document.getElementById('goal-flash-txt');
-  txt.textContent = scorer === myTeam ? 'GOL! 🎉' : 'GOL DELES…';
-  el.classList.toggle('foe', scorer !== myTeam);
+  const spectator = myTeam === null;
+  txt.textContent = spectator ? 'GOL!' : scorer === myTeam ? 'GOL! 🎉' : 'GOL DELES…';
+  el.classList.toggle('foe', !spectator && scorer !== myTeam);
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
@@ -174,6 +255,7 @@ function showGoalFlash(scorer) {
 
 function showResult(msg) {
   showScreen('result');
+  updateResultControls();
   document.getElementById('res-score-blue').textContent = msg.score[0];
   document.getElementById('res-score-red').textContent  = msg.score[1];
   const title = document.getElementById('result-title');
@@ -452,7 +534,7 @@ function drawRobot(bot, R, puckState) {
   ctx.fillStyle = 'rgba(255,255,255,.8)';
   ctx.font = '700 12px Rajdhani, sans-serif';
   ctx.textAlign = 'center';
-  const label = slots && slots[bot.id] ? slots[bot.id] : robotLabel(bot.id, bot.team);
+  const label = slotNames[bot.id] || robotLabel(bot.id, bot.team);
   ctx.fillText(label, x, y + R + 16);
 }
 
@@ -461,8 +543,6 @@ function robotLabel(id, team) {
   return names[id] || `R${id+1}`;
 }
 
-// Nomes dos slots (atualizado via msgs lobby)
-let slots = new Array(6).fill(null);
 
 function clamp2(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -477,16 +557,50 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// ─── Interação do Lobby ───────────────────────────────────────────────────────
+// ─── Tela inicial: criar / entrar em sala ─────────────────────────────────────
+const inputRoomCode = document.getElementById('input-room-code');
+
+document.getElementById('btn-create-room').addEventListener('click', () => {
+  send({ type: 'create_room' });
+});
+
+function joinTypedRoom() {
+  const code = inputRoomCode.value.trim().toUpperCase();
+  if (!code) { showMsg('Digite o código da sala.', 'gold'); inputRoomCode.focus(); return; }
+  send({ type: 'join_room', code });
+}
+
+document.getElementById('btn-join-room').addEventListener('click', joinTypedRoom);
+inputRoomCode.addEventListener('keydown', e => { if (e.key === 'Enter') joinTypedRoom(); });
+inputRoomCode.addEventListener('input', () => {
+  inputRoomCode.value = inputRoomCode.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+});
+
+// ─── Lobby da sala ────────────────────────────────────────────────────────────
+document.getElementById('btn-copy-link').addEventListener('click', async () => {
+  if (!roomCode) return;
+  const link = roomLink(roomCode);
+  try {
+    await navigator.clipboard.writeText(link);
+    showMsg('Link copiado! Envie para seus amigos.');
+  } catch {
+    window.prompt('Copie o link da sala:', link);
+  }
+});
+
+document.getElementById('btn-leave-room').addEventListener('click', () => {
+  send({ type: 'leave_room' });
+});
+
 const modalEl   = document.getElementById('modal-name');
 const bsModal   = new bootstrap.Modal(modalEl);
 const inputName = document.getElementById('input-name');
 
 document.querySelectorAll('.slot-row').forEach(div => {
-  div.querySelector('button').addEventListener('click', () => {
-    const slot = parseInt(div.dataset.slot);
-    // Bloquear se ocupado por outro
-    if (div.querySelector('button').disabled && div.dataset.slot != mySlot) return;
+  const btn = div.querySelector('button');
+  btn.addEventListener('click', () => {
+    const slot = parseInt(div.dataset.slot, 10);
+    if (btn.disabled && slot !== mySlot) return;   // ocupado por outra pessoa
     pending = slot;
     inputName.value = myName || '';
     bsModal.show();
@@ -500,25 +614,19 @@ inputName.addEventListener('keydown', e => { if (e.key === 'Enter') confirmJoin(
 function confirmJoin() {
   const name = inputName.value.trim() || 'Piloto';
   bsModal.hide();
-  ws.send(JSON.stringify({ type: 'join', slot: pending, name }));
+  send({ type: 'join', slot: pending, name });
 }
 
 document.getElementById('btn-start').addEventListener('click', () => {
-  ws.send(JSON.stringify({ type: 'start_game' }));
+  send({ type: 'start_game' });
 });
 
 document.getElementById('btn-restart').addEventListener('click', () => {
-  ws.send(JSON.stringify({ type: 'restart' }));
+  send({ type: 'restart' });
 });
 
-// Atualizar nomes dos slots para os labels dos robôs
-ws.addEventListener('message', e => {
-  let msg; try { msg = JSON.parse(e.data); } catch { return; }
-  if (msg.type === 'lobby') {
-    msg.slots.forEach(s => {
-      slots[s.slot] = s.occupied ? s.name : null;
-    });
-  }
-});
+// Pré-preenche o código quando a página abre com ?sala=
+const urlCode = roomFromUrl();
+if (urlCode) inputRoomCode.value = urlCode;
 
 })();
