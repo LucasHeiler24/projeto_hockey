@@ -17,7 +17,7 @@ Two audiences, weighted equally:
 
 Hockey de Robôs is a browser-based multiplayer robot hockey game, 3 robots per team, played in rooms that a host creates and shares by code or link. It is a class project at Católica SC (2026). It exists so the class can play together and so the work can be shown as a finished, public project at https://hockey.catolica.digital.
 
-Success: a new player goes from opening the site to playing in about a minute, and a visitor can see who built it, the extension coordinator and the PAC professor.
+Success: a new player goes from opening the site to playing in about a minute, and a visitor can see who built it, the course coordinator, the extension coordinator and the PAC professor.
 
 ## Positioning
 
@@ -45,7 +45,7 @@ A real-time game built by a university class, running publicly under the institu
 ## Evidence on Hand
 
 - The class roster: 49 student names supplied by the professor on 2026-12-03, stored in `public/data/alunos.json`. Only names are published. Enrollment numbers, birth dates and grades were supplied alongside and must never be published or stored in the repository.
-- Faculty: Mirian Bernadete Bertoldi Oberziner, coordinator of the extension program (coordenadora da extensão); Luiz Almeida Junior, PAC professor (professor do PAC).
+- Faculty: Mauricio Henning, coordinator of the Software Engineering course (coordenador do curso de Engenharia de Software); Mirian Bernadete Bertoldi Oberziner, coordinator of the extension program (coordenadora da extensão); Luiz Almeida Junior, PAC professor (professor do PAC).
 - Original game code: Lucas Heiler (GitHub `LucasHeiler24`).
 - Real game screenshots can be captured from the running app. A top-down robot sprite concept generated with Meshy exists outside the repository.
 - No testimonials, metrics, awards or press exist. Do not fabricate any.
