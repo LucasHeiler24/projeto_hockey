@@ -3,7 +3,13 @@
 > Jogo multiplayer de hóquei de robôs, 3 × 3, jogado direto no navegador.
 > Projeto do **PAC** do curso de **Engenharia de Software** da **Católica SC** (2026).
  
-**Jogue agora:** https://hockey.catolica.digital
+[![Jogar agora](https://img.shields.io/badge/🎮_Jogar_agora-hockey.catolica.digital-9b1536?style=for-the-badge)](https://hockey.catolica.digital)
+ 
+| | |
+| --- | --- |
+| **Jogo** | https://hockey.catolica.digital |
+| **Guia de regras** | https://hockey.catolica.digital/guia |
+| **Quem fez** | https://hockey.catolica.digital/alunos |
  
 Cada partida acontece em uma sala criada por um anfitrião, que compartilha um código de 5 caracteres (ou um link) com os colegas. As regras são baseadas no hóquei de robôs da RoboCore® (revisão de 15/01/2024).
  
@@ -39,7 +45,7 @@ O objetivo é que a turma jogue junto e que o trabalho seja mostrado como um pro
  
 ## Como jogar
  
-1. Abra o site e **crie uma sala** (ou entre em uma com o código).
+1. Abra **https://hockey.catolica.digital** e **crie uma sala** (ou entre em uma com o código).
 2. Compartilhe o **código de 5 caracteres** ou o link `?sala=CODIGO`.
 3. Cada jogador escolhe uma vaga no **Time Azul** ou no **Time Vermelho**.
 4. O anfitrião inicia a partida. **Vagas vazias são jogadas pelo computador.**
@@ -52,7 +58,7 @@ O objetivo é que a turma jogue junto e que o trabalho seja mostrado como um pro
 | Empate | Morte súbita (golden goal) |
 | Plataforma | Navegador no computador, com teclado |
  
-O guia completo de regras está em `/guia` e os créditos em `/alunos`.
+O guia completo de regras está em [`/guia`](https://hockey.catolica.digital/guia) e os créditos em [`/alunos`](https://hockey.catolica.digital/alunos).
  
 ## Arquitetura
  
@@ -164,7 +170,7 @@ npm install
 npm start
 ```
  
-Acesse http://localhost:3000. O terminal também mostra o endereço da rede local, para jogar com outras pessoas na mesma rede. A porta pode ser alterada com a variável `PORT`.
+Acesse http://localhost:3000 (a versão em produção está em https://hockey.catolica.digital). O terminal também mostra o endereço da rede local, para jogar com outras pessoas na mesma rede. A porta pode ser alterada com a variável `PORT`.
  
 Para desenvolvimento com recarga automática: `npm run dev`.
  
@@ -227,4 +233,3 @@ Metas de acessibilidade: contraste WCAG AA, navegação por teclado e textos leg
 **Turma**
  
 Alisson de Carvalho · Ana Paula Morais Iuds · Andrielly Maria Fachin · Ariel da Silva Hames · Arthur Athos Andrade da Costa Bergamo · Ayra Rodrigues Camelo · Brayan Marques Eger · Bruno Gabriel Rhoden · Carlos Daniel da Silva Machado · Denzell Evangelista do Nascimento · Ederson Melo · Eduardo Luchini do Canto · Ezequiel Alves da Silva · Felipe Utpadel · Fernando de Morais Alves · Gabriel Leopoldo Wodtke · Jonathan Felipe Dinis Kovaleski · José Paulo Lenckulh Neto · Klarck Viana Costa Santos · Lucas Heiler · Lucas Vieira Oliveira · Mateus Guilherme Rosa · Matheus Negrele Scherer · Miguel de Oliveira Roweder · Natanael Jose Tribess · Pedro Henrique Garcia Schuch · Rafael Fernando Safanelli · Rafael Rodrigues Antonio · Samara Alice Schumovski Konkol · Samuel Lampert Alchini · Tayguer Machado Rosa · Thiago Chaves Betz · Tiago Bezerra de Almeida · Willian Gabriel Paes Scolaro · Yuri Marcelo Aparecido Lopes
- 
