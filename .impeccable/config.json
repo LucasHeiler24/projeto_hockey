@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-03T03:37:50.908Z",
+        "reason": "User pinned the Católica SC design system for these pages (brand face Montserrat, observed on catolicasc.org.br); recorded in PRODUCT.md Brand Commitments"
+      }
+    ]
+  }
+}

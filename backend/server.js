@@ -76,6 +76,10 @@ const MIME = {
   '.css':  'text/css',
   '.png':  'image/png',
   '.ico':  'image/x-icon',
+  '.svg':  'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
 };
 
 const server = http.createServer((req, res) => {
@@ -85,8 +89,10 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ ok: true, rooms: rooms.size, clients: wss.clients.size }));
     return;
   }
-  const filePath = url === '/' ? path.join(PUBLIC_DIR, 'index.html')
-                               : path.join(PUBLIC_DIR, decodeURIComponent(url));
+  // "/guia" e "/alunos" servem guia.html e alunos.html
+  let rel = url === '/' ? '/index.html' : decodeURIComponent(url);
+  if (!path.extname(rel)) rel += '.html';
+  const filePath = path.join(PUBLIC_DIR, rel);
   if (!filePath.startsWith(PUBLIC_DIR)) { res.writeHead(403); res.end('Forbidden'); return; }
   fs.readFile(filePath, (err, data) => {
     if (err) { res.writeHead(404); res.end('Not found'); return; }

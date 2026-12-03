@@ -30,7 +30,7 @@ jobs:
 
       - name: Syntax check
         run: |
-          for f in backend/server.js backend/game/*.js public/netcode.js public/game.js; do node --check "$f"; done
+          for f in backend/server.js backend/game/*.js public/*.js; do node --check "$f"; done
 
       - name: Unit tests
         working-directory: backend
@@ -47,6 +47,9 @@ jobs:
             if [ "$i" = "20" ]; then echo "server did not respond"; kill $SERVER_PID; exit 1; fi
           done
           node scripts/smoke-rooms.js ws://localhost:4321 || { kill $SERVER_PID; exit 1; }
+          curl -fsS http://localhost:4321/guia | grep -q "Como" || { echo "guia falhou"; kill $SERVER_PID; exit 1; }
+          curl -fsS http://localhost:4321/alunos | grep -q "Quem fez" || { echo "alunos falhou"; kill $SERVER_PID; exit 1; }
+          curl -fsS http://localhost:4321/data/alunos.json | grep -q '"alunos"' || { echo "json falhou"; kill $SERVER_PID; exit 1; }
           kill $SERVER_PID
 
       - name: Build Docker image

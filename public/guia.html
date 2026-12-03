@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como jogar · Hockey de Robôs</title>
+  <meta name="description" content="Guia do Hockey de Robôs, o jogo da turma 2026 da Católica SC: do link à partida em um minuto, e todas as regras.">
+  <meta name="theme-color" content="#9b1536">
+  <link rel="preload" href="fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="zine.css">
+  <style>
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 360px); align-items: center; gap: 24px; padding-top: clamp(28px, 5vw, 56px); }
+    .hero h1 { max-width: 12ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
+    .hero-actions p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: .95rem; max-width: 30ch; }
+    .mascot { position: relative; width: min(340px, 72vw); justify-self: center; }
+    .mascot > svg:first-child { width: 100%; height: auto; transform: rotate(3deg); }
+    .mascot .bubble { position: absolute; top: -4%; right: -2%; font: 400 1.2rem/1.1 var(--hand); color: var(--marker); transform: rotate(8deg); }
+
+    .panels { list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 34px); }
+    .panel { padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 24px; }
+    .panel:nth-child(1) { transform: rotate(-.8deg); }
+    .panel:nth-child(2) { transform: rotate(.9deg); }
+    .panel:nth-child(3) { transform: rotate(-.6deg); }
+    .panel:nth-child(4) { transform: rotate(1deg); }
+    .panel h3 { font-size: clamp(1.4rem, 2vw, 1.7rem); color: var(--marker); }
+    .panel h3 span { color: var(--ink); margin-right: .2em; }
+    .panel p { margin: 0; }
+    .art { margin-top: auto; padding-top: 12px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; min-height: 150px; }
+    .art .pose { width: 104px; flex: none; }
+    .art .pose.wide { width: 150px; }
+    .join { position: absolute; z-index: 2; left: calc(-1 * clamp(20px, 2.4vw, 34px) - 30px); top: 40%; width: clamp(58px, 5vw, 80px); }
+
+    .fake-btn { position: relative; isolation: isolate; font: 800 .9rem/1 var(--button); color: #fff; padding: 12px 16px; margin-bottom: 46px; white-space: nowrap; }
+    .fake-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--marker); border: 2.6px solid var(--ink); border-radius: 1000px; filter: url(#rough); }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; width: 100%; max-width: 220px; font: 800 .8rem/1 var(--button); }
+    .slots span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 6px; min-height: 40px; }
+    .slots .me { color: var(--marker); }
+    .slots .me::before { background: var(--swipe); }
+    .slots .me svg { width: 26px; height: 26px; }
+    .slots b { font: 400 1rem/1 var(--hand); text-align: center; }
+    .keys { display: grid; grid-template-columns: repeat(3, 42px); gap: 6px; margin-bottom: 4px; }
+    .key { width: 42px; height: 44px; display: grid; place-items: center; font: 400 1.3rem/1 var(--hand); }
+    .key::before { border-bottom-width: 5px; }
+    .key.up { grid-column: 2; grid-row: 1; }
+    .key:not(.up) { grid-row: 2; }
+
+    .rules { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+    .toc { position: sticky; top: 24px; padding: 26px 22px 18px; transform: rotate(-1.5deg); }
+    .toc::after { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%) rotate(3deg); background: rgba(236, 146, 139, .55); }
+    .toc h2 { font-size: 1.45rem; color: var(--ink); margin-bottom: 6px; }
+    .toc ol { margin: 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: 6px 0; color: var(--ink); font-weight: 700; text-decoration: none; }
+    .toc a:hover { color: var(--marker); }
+    .article { max-width: 72ch; }
+    .rule { position: relative; padding-bottom: 40px; margin-bottom: 40px; scroll-margin-top: 20px; }
+    .rule::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--squiggle-soft) left center / 100% 10px no-repeat; }
+    .rule:last-child::after { content: none; }
+    .rule h2 { margin-bottom: 14px; }
+    .rule p, .rule li { max-width: 68ch; }
+    .rule ul { padding-left: 1.2em; }
+    .rule li { margin: 6px 0; }
+    .rule li::marker { color: var(--marker); }
+    .aside { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 14px 20px; margin-top: 20px; max-width: 560px; }
+    .aside.tilt-l { transform: rotate(-1deg); }
+    .aside.tilt-r { transform: rotate(.8deg); margin-left: auto; }
+    .aside p { margin: 0; }
+    .aside strong { display: block; font: 400 1.2rem/1.2 var(--hand); color: var(--marker); }
+
+    table { border-collapse: separate; border-spacing: 0; width: 100%; max-width: 560px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 11px 14px; background: var(--squiggle-soft) left bottom / 100% 8px no-repeat; }
+    th { font: 800 .85rem/1.2 var(--button); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+    td kbd { position: relative; isolation: isolate; display: inline-block; font: 400 1.05rem/1 var(--hand); padding: 6px 10px; margin-right: 4px; }
+    td kbd .kbd-arrow { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; }
+    td kbd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); border: 2.2px solid var(--ink); border-bottom-width: 4px; border-radius: 6px 8px 5px 7px; filter: url(#rough); }
+
+    .timeline { width: min(100%, 640px); margin: 16px 0 4px; overflow: visible; }
+    .field { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    .field svg { width: min(100%, 420px); }
+    .field p { max-width: 26ch; color: var(--ink-soft); font-weight: 600; margin: 0; }
+
+    @media (max-width: 1080px) {
+      .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel:nth-child(3) .join { display: none; }
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .mascot { width: min(240px, 64vw); margin-top: 18px; }
+      .rules { grid-template-columns: 1fr; }
+      .toc { position: static; max-width: 320px; }
+    }
+    @media (max-width: 560px) {
+      .panels { grid-template-columns: 1fr; }
+      .panel { transform: none !important; }
+      .join { display: none; }
+      .aside { grid-template-columns: 56px 1fr; }
+      .aside.tilt-r { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <symbol id="robo" viewBox="0 0 120 120">
+    <rect x="6" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <rect x="98" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <path d="M20 21h27v25h26V21h27c4 0 7 3 7 7v74c0 4-3 7-7 7H20c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#ffd21f" stroke="#282828" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M17 32v66M103 32v66" style="stroke:var(--team,#1f6fc4)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M33 58l17 6M87 58l-17 6" stroke="#282828" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="76" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="46" cy="76" r="4.5" fill="#d42b1e"/><circle cx="78" cy="76" r="4.5" fill="#d42b1e"/>
+    <circle cx="46.5" cy="76.5" r="2" fill="#282828"/><circle cx="78.5" cy="76.5" r="2" fill="#282828"/>
+    <path d="M52 92q8 6 16 0" fill="none" stroke="#282828" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="3" fill="#00c46a"/>
+  </symbol>
+  <symbol id="seta" viewBox="0 0 80 36">
+    <path d="M4 24C20 6 42 32 66 15" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round"/>
+    <path d="M54 8l14 7-9 13" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="zine-head">
+  <a class="wordmark" href="/" aria-label="Hockey de Robôs, voltar ao jogo">
+    <svg aria-hidden="true" style="--team:#1f6fc4"><use href="#robo"/></svg>
+    <span><b>Hockey de Robôs</b><small>Católica SC · 2026</small></span>
+  </a>
+  <nav class="zine-nav" aria-label="Principal">
+    <a href="/guia" aria-current="page">Como jogar</a>
+    <a href="/alunos">Quem fez</a>
+    <a class="btn" href="/">Jogar agora
+      <svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 7h16M12 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="wrap hero" aria-labelledby="titulo">
+    <div>
+      <h1 id="titulo">Como <span class="swipe">jogar</span> em 1&nbsp;minuto<svg class="spark doodle" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 30L2 34M10 20L1 18M17 11L13 3M28 9L31 1"/></svg></h1>
+      <p class="lead">Quatro quadrinhos explicados pelos próprios robôs do jogo. As regras completas vêm logo depois.</p>
+      <div class="hero-actions">
+        <a class="hand-link" href="/">Abrir o jogo<svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 9C8 6 14 10 22 8M16 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p>Só precisa de um teclado. Até 6 jogadores por partida, e quem chegar depois assiste.</p>
+      </div>
+    </div>
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 150 150" style="--team:#c0352f">
+        <use href="#robo" x="28" y="0" width="120" height="120"/>
+        <path d="M44 92C30 104 20 116 14 130" fill="none" stroke="#282828" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="12" cy="134" r="8" fill="#ffd21f" stroke="#282828" stroke-width="3"/>
+        <path d="M8 139l-7 7" stroke="#282828" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="bubble">bora jogar!</span>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="passos">
+    <h2 id="passos" class="sr-only">Os quatro passos</h2>
+    <ol class="panels">
+      <li class="panel box" id="passo-1">
+        <h3><span>1.</span>Crie a sala</h3>
+        <p>Na tela inicial, clique em <mark>Criar sala</mark>. Você vira o anfitrião&nbsp;★ e recebe um código de 5 letras.</p>
+        <div class="art" aria-hidden="true">
+          <svg class="pose wide" viewBox="0 0 160 120" style="--team:#1f6fc4">
+            <use href="#robo" x="0" y="12" width="104" height="104"/>
+            <path d="M100 80C118 80 128 70 140 62" fill="none" stroke="#282828" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="145" cy="59" r="7" fill="#ffd21f" stroke="#282828" stroke-width="3"/>
+            <path d="M149 55l9-6" stroke="#282828" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <span class="fake-btn">＋ CRIAR SALA</span>
+        </div>
+      </li>
+      <li class="panel box" id="passo-2">
+        <svg class="join doodle" aria-hidden="true" viewBox="0 0 80 36"><path d="M4 24C20 6 42 32 66 15" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round"/><path d="M54 8l14 7-9 13" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3><span>2.</span>Chame a turma</h3>
+        <p>Mande o código ou use <mark>Copiar link</mark>. Quem abrir o link entra direto na sala.</p>
+        <div class="art" aria-hidden="true">
+          <svg class="pose wide" viewBox="0 0 160 170" style="--team:#c0352f">
+            <path d="M34 112L26 56M126 112L134 56" stroke="#282828" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="8" y="8" width="144" height="50" rx="6" fill="#fff" stroke="#282828" stroke-width="3" filter="url(#rough)"/>
+            <text x="80" y="44" text-anchor="middle" font-family="Permanent Marker" font-size="30" letter-spacing="5" fill="#9b1536">KWGTS</text>
+            <circle cx="26" cy="58" r="6" fill="#ffd21f" stroke="#282828" stroke-width="3"/>
+            <circle cx="134" cy="58" r="6" fill="#ffd21f" stroke="#282828" stroke-width="3"/>
+            <use href="#robo" x="22" y="58" width="116" height="112"/>
+          </svg>
+        </div>
+      </li>
+      <li class="panel box" id="passo-3">
+        <svg class="join doodle" aria-hidden="true" viewBox="0 0 80 36"><path d="M4 24C20 6 42 32 66 15" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round"/><path d="M54 8l14 7-9 13" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3><span>3.</span>Escolha a posição</h3>
+        <p>Atacante, ala ou goleiro, no Time Azul ou no Vermelho. <mark>Vaga livre</mark> é jogada pelo computador.</p>
+        <div class="art" aria-hidden="true">
+          <div class="slots"><b style="color:var(--team-blue)">Azul</b><b style="color:var(--team-red)">Vermelho</b>
+            <span class="box me"><svg viewBox="0 0 120 120" style="--team:#1f6fc4"><use href="#robo"/></svg>ATK</span><span class="box">ATK</span>
+            <span class="box">ALA</span><span class="box">ALA</span><span class="box">GOL</span><span class="box">GOL</span></div>
+        </div>
+      </li>
+      <li class="panel box" id="passo-4">
+        <svg class="join doodle" aria-hidden="true" viewBox="0 0 80 36"><path d="M4 24C20 6 42 32 66 15" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round"/><path d="M54 8l14 7-9 13" fill="none" stroke="#9b1536" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3><span>4.</span>Bora jogar!</h3>
+        <p>O anfitrião clica em <mark>Iniciar partida</mark>. Mova seu robô com <span style="white-space:nowrap">W A S D</span> ou com as setas.</p>
+        <div class="art" aria-hidden="true">
+          <svg class="pose" viewBox="0 0 130 120" style="--team:#1f6fc4">
+            <path d="M2 50h16M0 68h20M4 86h14" stroke="#9b1536" stroke-width="3.5" stroke-linecap="round"/>
+            <use href="#robo" x="24" y="12" width="104" height="104"/>
+          </svg>
+          <div class="keys"><span class="key box up">W</span><span class="key box">A</span><span class="key box">S</span><span class="key box">D</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="regras">
+    <div class="section-head"><h2 id="regras"><span class="swipe ink">Todas as regras</span><svg class="spark doodle" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 30L2 34M10 20L1 18M17 11L13 3M28 9L31 1"/></svg></h2></div>
+    <div class="rules">
+      <nav class="toc box note-paper" aria-label="Regras">
+        <h2>Nesta página</h2>
+        <ol>
+          <li><a href="#salas">Salas e anfitrião</a></li>
+          <li><a href="#times">Times e posições</a></li>
+          <li><a href="#controles">Controles</a></li>
+          <li><a href="#partida">A partida</a></li>
+          <li><a href="#gol">Gol e saída de bola</a></li>
+          <li><a href="#depois">Depois do apito</a></li>
+          <li><a href="#conexao">Conexão</a></li>
+        </ol>
+      </nav>
+
+      <div class="article">
+        <section class="rule" id="salas" aria-labelledby="salas-t">
+          <h2 id="salas-t" class="squiggle">Salas e anfitrião</h2>
+          <p>Cada grupo joga na sua própria sala, com placar e partida separados das outras salas.</p>
+          <ul>
+            <li>Quem cria a sala é o <strong>anfitrião</strong>, marcado com ★. Só o anfitrião inicia a partida e volta ao lobby depois dela.</li>
+            <li>O código tem 5 caracteres, sem letras que se confundem, como O e 0 ou I e 1. Maiúsculas e minúsculas tanto faz.</li>
+            <li>O link da sala termina em <code>?sala=</code> e o código. Quem abre o link entra direto.</li>
+            <li>Se o anfitrião sair, outra pessoa da sala assume. Quando a última pessoa sai, a sala deixa de existir.</li>
+            <li>A partida tem 6 vagas. Quem entra numa sala com a partida em andamento assiste até o fim.</li>
+          </ul>
+          <div class="aside box note-paper tilt-l">
+            <svg viewBox="0 0 120 120" aria-hidden="true" style="--team:#c0352f"><use href="#robo"/></svg>
+            <p><strong>Psiu!</strong>O ★ ao lado do nome mostra quem manda na sala.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="times" aria-labelledby="times-t">
+          <h2 id="times-t" class="squiggle">Times e posições</h2>
+          <p>São 6 vagas: 3 no Time Azul e 3 no Time Vermelho. Cada vaga é um robô com uma posição.</p>
+          <ul>
+            <li><strong>ATK</strong>, atacante: vai atrás do disco.</li>
+            <li><strong>ALA</strong>: apoia pelo lado do campo.</li>
+            <li><strong>GOL</strong>, goleiro: protege o próprio gol.</li>
+          </ul>
+          <p>O Time Azul defende o gol de baixo e ataca para cima. O Time Vermelho defende o gol de cima e ataca para baixo. Vaga sem pessoa é jogada pelo computador, então dá para jogar até sozinho. No lobby você pode trocar de vaga quando quiser.</p>
+          <div class="field">
+            <svg viewBox="0 0 300 220" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="#282828" stroke-width="3" filter="url(#rough)"><rect x="40" y="10" width="220" height="200" rx="12"/><path d="M40 110h220"/><circle cx="150" cy="110" r="22"/></g>
+              <path d="M112 10h76" stroke="#c0352f" stroke-width="8"/><path d="M112 210h76" stroke="#1f6fc4" stroke-width="8"/>
+              <use href="#robo" x="128" y="150" width="44" height="44" style="--team:#1f6fc4"/>
+              <use href="#robo" x="128" y="26" width="44" height="44" transform="rotate(180 150 48)" style="--team:#c0352f"/>
+              <path d="M210 182V136M200 146l10-12 10 12" stroke="#1f6fc4" stroke-width="3.5"/>
+              <path d="M90 38v46M80 74l10 12 10-12" stroke="#c0352f" stroke-width="3.5"/>
+            </svg>
+            <p>Seta azul: para onde o Time Azul ataca. Seta vermelha: para onde o Vermelho ataca.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="controles" aria-labelledby="controles-t">
+          <h2 id="controles-t" class="squiggle">Controles</h2>
+          <table>
+            <thead><tr><th scope="col">Movimento</th><th scope="col">Teclas</th></tr></thead>
+            <tbody>
+              <tr><td>Avançar</td><td><kbd>W</kbd> ou <kbd aria-label="seta para cima"><svg class="kbd-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V4M4 9l6-6 6 6" fill="none" stroke="#282828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd></td></tr>
+              <tr><td>Recuar</td><td><kbd>S</kbd> ou <kbd aria-label="seta para baixo"><svg class="kbd-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 11l6 6 6-6" fill="none" stroke="#282828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd></td></tr>
+              <tr><td>Esquerda</td><td><kbd>A</kbd> ou <kbd aria-label="seta para a esquerda"><svg class="kbd-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 4l-6 6 6 6" fill="none" stroke="#282828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd></td></tr>
+              <tr><td>Direita</td><td><kbd>D</kbd> ou <kbd aria-label="seta para a direita"><svg class="kbd-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="#282828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd></td></tr>
+            </tbody>
+          </table>
+          <div class="aside box note-paper tilt-r">
+            <svg viewBox="0 0 120 120" aria-hidden="true" style="--team:#1f6fc4"><use href="#robo"/></svg>
+            <p><strong>Dica do robô</strong>Enquanto você digita o nome ou o código, as teclas escrevem normalmente e o robô fica parado. Se trocar de janela, o robô para de andar sozinho.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="partida" aria-labelledby="partida-t">
+          <h2 id="partida-t" class="squiggle">A partida</h2>
+          <p>Depois que o anfitrião inicia, uma contagem de 3, 2, 1 aparece no campo e a partida começa.</p>
+          <svg class="timeline doodle" viewBox="0 0 640 74" aria-hidden="true" fill="none" stroke-linecap="round">
+            <path d="M62 24C140 20 230 28 300 23" stroke="#9b1536" stroke-width="4"/>
+            <path d="M378 24C430 21 470 27 510 23" stroke="#9b1536" stroke-width="4"/>
+            <g font-family="Permanent Marker" font-size="20" fill="#282828" stroke="none"><text x="0" y="31">5:00</text><text x="312" y="31">0:00</text><text x="522" y="31">Golden gol</text></g>
+            <g font-family="Montserrat" font-weight="600" font-size="14" fill="#55505a" stroke="none"><text x="0" y="62">apito inicial</text><text x="312" y="62">fim do tempo</text><text x="522" y="62">próximo gol vence</text></g>
+          </svg>
+          <ul>
+            <li>O tempo é de <strong>5 minutos</strong>. Ganha quem fizer mais gols.</li>
+            <li>Se terminar empatado, vem a <strong>morte súbita</strong>, o golden gol: o próximo gol decide.</li>
+          </ul>
+        </section>
+
+        <section class="rule" id="gol" aria-labelledby="gol-t">
+          <h2 id="gol-t" class="squiggle">Gol e saída de bola</h2>
+          <p>É gol quando o disco entra na boca do gol do adversário. O placar sobe para o time que atacou aquele gol.</p>
+          <p>Depois do gol, o jogo pausa um instante, os robôs voltam às posições e uma contagem curta recomeça a partida. A saída de bola vai na direção do time que sofreu o gol.</p>
+          <div class="aside box note-paper tilt-l">
+            <svg viewBox="0 0 120 120" aria-hidden="true" style="--team:#c0352f"><use href="#robo"/></svg>
+            <p><strong>Sofreu gol?</strong>Calma: a saída de bola é sua.</p>
+          </div>
+        </section>
+
+        <section class="rule" id="depois" aria-labelledby="depois-t">
+          <h2 id="depois-t" class="squiggle">Depois do apito</h2>
+          <p>A tela de resultado mostra o placar e o time vencedor. O anfitrião clica em <mark>Voltar ao lobby</mark> e os times continuam formados para a revanche.</p>
+        </section>
+
+        <section class="rule" id="conexao" aria-labelledby="conexao-t">
+          <h2 id="conexao-t" class="squiggle">Conexão</h2>
+          <p>O servidor do jogo fica nos Estados Unidos, então existe um pequeno atraso entre apertar a tecla e o robô andar. Quando a rede falha por um instante, o jogo continua o movimento e corrige a posição sem saltos.</p>
+          <p>As regras são inspiradas no hockey de robôs da RoboCore.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="zine-foot">
+  <p><strong>Feito pela turma 2026 da Católica SC.</strong><br>49 alunos, com a coordenação da extensão e o professor do PAC.</p>
+  <a class="btn btn-ghost" href="/alunos">Ver quem fez</a>
+</footer>
+
+<script src="zine.js" defer></script>
+</body>
+</html>
