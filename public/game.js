@@ -166,7 +166,7 @@ ws.addEventListener('message', e => {
       break;
 
     case 'overtime':
-      document.getElementById('hud-status').textContent = '⚡ MORTE SÚBITA — GOLDEN GOL';
+      document.getElementById('hud-status').textContent = 'Morte súbita: o próximo gol vence';
       break;
 
     case 'ended':
@@ -191,6 +191,8 @@ function showScreen(name) {
   ['home','lobby','game','result'].forEach(s =>
     document.getElementById(`screen-${s}`).classList.toggle('d-none', s !== name)
   );
+  // a quadra só tem tamanho quando a tela da partida está visível
+  if (name === 'game') setTimeout(resizeCanvas, 0);
 }
 
 let msgTimer = null;
@@ -216,7 +218,7 @@ function updateLobby(lobby) {
       btn.disabled    = s.slot !== mySlot;
       div.classList.toggle('mine', s.slot === mySlot);
     } else {
-      nameEl.textContent = '— vazio —';
+      nameEl.textContent = 'livre';
       nameEl.style.color = 'var(--muted)';
       btn.textContent    = 'Entrar';
       btn.disabled       = false;
@@ -234,7 +236,7 @@ function updateLobby(lobby) {
   document.getElementById('start-hint').textContent =
     !isHost()  ? 'Aguardando o anfitrião ★ iniciar a partida' :
     hasPlayer  ? 'Todos prontos? Clique para iniciar!' :
-                 'Ocupe pelo menos 1 slot para iniciar';
+                 'Ocupe pelo menos 1 vaga para iniciar';
 
   updateResultControls();
 }
@@ -249,7 +251,7 @@ function updateResultControls() {
 function updateMyRobotLabel() {
   const el = document.getElementById('my-robot');
   if (mySlot === null) { el.textContent = 'ninguém (assistindo)'; return; }
-  const teamName = myTeam === 0 ? '🔵 Time Azul' : '🔴 Time Vermelho';
+  const teamName = myTeam === 0 ? 'Time Azul' : 'Time Vermelho';
   el.textContent = `${myName} — ${teamName} · Robô ${mySlot + 1}`;
 }
 
@@ -273,7 +275,7 @@ function updateHUD(score, timeLeft, golden) {
     const ms = Math.max(0, timeLeft);
     const m  = Math.floor(ms / 60000);
     const s  = Math.floor((ms % 60000) / 1000);
-    setColor(setText('hud-timer', `${m}:${String(s).padStart(2,'0')}`), ms < 15000 ? 'var(--red)' : '#fff');
+    setColor(setText('hud-timer', `${m}:${String(s).padStart(2,'0')}`), ms < 15000 ? 'var(--red)' : 'var(--ink)');
   }
 }
 
@@ -281,7 +283,7 @@ function showGoalFlash(scorer) {
   const el  = document.getElementById('goal-flash');
   const txt = document.getElementById('goal-flash-txt');
   const spectator = myTeam === null;
-  txt.textContent = spectator ? 'GOL!' : scorer === myTeam ? 'GOL! 🎉' : 'GOL DELES…';
+  txt.textContent = spectator ? 'GOL!' : scorer === myTeam ? 'GOL!' : 'Gol deles…';
   el.classList.toggle('foe', !spectator && scorer !== myTeam);
   el.classList.remove('show');
   void el.offsetWidth;
@@ -298,13 +300,13 @@ function showResult(msg) {
   const title = document.getElementById('result-title');
   const sub   = document.getElementById('result-sub');
   if (msg.winner === 0) {
-    title.textContent = '🔵 TIME AZUL VENCEU!';
+    title.textContent = 'Time Azul venceu!';
     title.style.color = 'var(--blue)';
   } else if (msg.winner === 1) {
-    title.textContent = '🔴 TIME VERMELHO VENCEU!';
+    title.textContent = 'Time Vermelho venceu!';
     title.style.color = 'var(--red)';
   } else {
-    title.textContent = 'EMPATE!';
+    title.textContent = 'Empate!';
     title.style.color = 'var(--gold)';
   }
   sub.textContent = msg.winner >= 0
@@ -316,13 +318,18 @@ function showResult(msg) {
 const canvas = document.getElementById('gameCanvas');
 const ctx    = canvas.getContext('2d');
 
-function initCanvas() { resizeCanvas(); window.addEventListener('resize', resizeCanvas); }
+function initCanvas() {
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  if (document.fonts && document.fonts.load) document.fonts.load('104px "Permanent Marker"').catch(() => {});
+}
 
 function resizeCanvas() {
   if (!cfg) return;
   const wrap = document.getElementById('canvas-wrap');
   const cw   = wrap.clientWidth;
   const ch   = wrap.clientHeight;
+  if (cw <= 0 || ch <= 0) return;   // tela escondida: mede de novo quando aparecer
   const margin = 20;
   const scale = Math.min((cw - margin) / cfg.W, (ch - margin) / cfg.H);
   canvas.style.width  = Math.round(cfg.W * scale) + 'px';
@@ -341,20 +348,20 @@ function renderFrame(state) {
   if (state.countdown > 0 || state.gameState === 'countdown') {
     const rem = state.countdown || 0;
     const lbl = rem > 1200 ? '3' : rem > 800 ? '2' : rem > 400 ? '1' : 'JÁ!';
-    ctx.fillStyle = 'rgba(4,12,17,.5)';
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#fff';
-    ctx.font = '900 90px Orbitron, sans-serif';
+    ctx.fillStyle = '#282828';
+    ctx.font = '400 104px "Permanent Marker", cursive';
     ctx.textAlign = 'center';
-    ctx.fillText(lbl, W/2, H/2 + 32);
-    ctx.font = '700 22px Rajdhani, sans-serif';
-    ctx.fillStyle = '#9fd8ff';
-    const info = state.goldenGoal ? 'MORTE SÚBITA — GOLDEN GOL' : 'Partida começando…';
-    ctx.fillText(info, W/2, H/2 + 70);
+    ctx.fillText(lbl, W/2, H/2 - 110);   // acima do círculo central, longe do disco
+    ctx.font = '700 22px Montserrat, sans-serif';
+    ctx.fillStyle = '#9b1536';
+    const info = state.goldenGoal ? 'Morte súbita: o próximo gol vence' : 'Partida começando…';
+    ctx.fillText(info, W/2, H/2 + 130);
   }
 
   if (state.gameState === 'goal_pause') {
-    ctx.fillStyle = 'rgba(4,12,17,.35)';
+    ctx.fillStyle = 'rgba(255,255,255,.4)';
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -375,47 +382,63 @@ function arenaImage(W, H, GOAL_W, GX0, GX1) {
   return arenaCache;
 }
 
+// Traço de marcador levemente tremido (determinístico: a arena é desenhada uma vez só)
+function wobble(i) { return Math.sin(i * 12.9898) * 43758.5453 % 1; }
+function roughLine(ctx, x1, y1, x2, y2, amp = 1.6) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const steps = Math.max(2, Math.round(len / 40));
+  ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 1; i <= steps; i++) {
+    const f = i / steps;
+    const j = i === steps ? 0 : wobble(x1 + y1 + i) * amp;
+    ctx.lineTo(x1 + (x2 - x1) * f + j, y1 + (y2 - y1) * f - j);
+  }
+  ctx.stroke();
+}
+function roughCircle(ctx, cx, cy, r, amp = 1.4) {
+  ctx.beginPath();
+  for (let i = 0; i <= 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    const rr = r + (i === 48 ? 0 : wobble(cx + i) * amp);
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.stroke();
+}
+
 function drawArena(ctx, W, H, GOAL_W, GX0, GX1) {
-  // Fundo gradiente
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0,   '#123c4a');
-  g.addColorStop(0.5, '#0d2f3c');
-  g.addColorStop(1,   '#123c4a');
-  ctx.fillStyle = g;
+  // Papel do zine com pauta clara
+  ctx.fillStyle = '#fffdf5';
   ctx.fillRect(0, 0, W, H);
-
-  // Grade sutil
-  ctx.strokeStyle = 'rgba(120,220,255,.05)';
+  ctx.strokeStyle = 'rgba(155,21,54,.07)';
   ctx.lineWidth = 1;
-  for (let x = 0; x <= W; x += 50) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-  for (let y = 0; y <= H; y += 50) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for (let y = 31.5; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-  // Áreas de gol
-  ctx.fillStyle = 'rgba(77,171,247,.12)';
+  // Áreas de gol na cor de quem defende: Vermelho em cima, Azul embaixo
+  ctx.fillStyle = 'rgba(192,53,47,.12)';
   ctx.fillRect(GX0, 0, GOAL_W, 54);
-  ctx.fillStyle = 'rgba(255,107,107,.12)';
+  ctx.fillStyle = 'rgba(31,111,196,.12)';
   ctx.fillRect(GX0, H-54, GOAL_W, 54);
 
-  // Bordas do campo
-  ctx.strokeStyle = 'rgba(120,220,255,.28)';
+  // Linhas da quadra em traço de marcador
+  ctx.strokeStyle = '#282828';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.lineWidth = 3;
-  ctx.strokeRect(6, 6, W-12, H-12);
-
-  // Linha do meio
-  ctx.beginPath(); ctx.moveTo(6, H/2); ctx.lineTo(W-6, H/2); ctx.stroke();
-
-  // Círculo central
-  ctx.beginPath(); ctx.arc(W/2, H/2, 78, 0, Math.PI*2); ctx.stroke();
+  roughLine(ctx, 6, 6, W-6, 6); roughLine(ctx, W-6, 6, W-6, H-6);
+  roughLine(ctx, W-6, H-6, 6, H-6); roughLine(ctx, 6, H-6, 6, 6);
+  ctx.lineWidth = 2.5;
+  roughLine(ctx, 6, H/2, W-6, H/2);
+  roughCircle(ctx, W/2, H/2, 78);
   ctx.beginPath(); ctx.moveTo(W/2-6, H/2); ctx.lineTo(W/2+6, H/2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(W/2, H/2-6); ctx.lineTo(W/2, H/2+6); ctx.stroke();
 
-  // Bocas dos gols (preenchimento escuro)
-  ctx.fillStyle = '#05131a';
-  ctx.fillRect(GX0, 0,   GOAL_W, 12);
-  ctx.fillRect(GX0, H-12, GOAL_W, 12);
+  // Bocas dos gols: traço grosso na cor do time que defende
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#c0352f'; roughLine(ctx, GX0, 5, GX1, 5, 1);
+  ctx.strokeStyle = '#1f6fc4'; roughLine(ctx, GX0, H-5, GX1, H-5, 1);
 
-  // Traves (círculos dourados)
-  ctx.fillStyle = '#ffc93d';
+  // Traves em bordô
+  ctx.fillStyle = '#9b1536';
   for (const gx of [GX0, GX1]) {
     ctx.beginPath(); ctx.arc(gx, 10,   7, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(gx, H-10, 7, 0, Math.PI*2); ctx.fill();
@@ -435,6 +458,7 @@ function drawPuck(p, R) {
   pg.addColorStop(1, '#7e93a5');
   ctx.fillStyle = pg;
   ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#282828'; ctx.lineWidth = 2; ctx.stroke();
 
   // Anel teal
   ctx.strokeStyle = '#19d3c5'; ctx.lineWidth = 2;
@@ -452,7 +476,7 @@ function drawRobot(bot, R, puckState) {
 
   // Anel de destaque para o próprio robô
   if (isMe) {
-    ctx.strokeStyle = 'rgba(25,211,197,.85)';
+    ctx.strokeStyle = '#9b1536';
     ctx.lineWidth   = 3;
     ctx.beginPath(); ctx.arc(x, y, R+6, 0, Math.PI*2); ctx.stroke();
   }
@@ -580,8 +604,8 @@ function drawRobot(bot, R, puckState) {
   ctx.restore();
 
   // Nome embaixo (sem rotação)
-  ctx.fillStyle = 'rgba(255,255,255,.8)';
-  ctx.font = '700 12px Rajdhani, sans-serif';
+  ctx.fillStyle = '#282828';
+  ctx.font = '700 12px Montserrat, sans-serif';
   ctx.textAlign = 'center';
   const label = slotNames[bot.id] || robotLabel(bot.id, bot.team);
   ctx.fillText(label, x, y + R + 16);
