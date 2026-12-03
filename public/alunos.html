@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem fez · Hockey de Robôs</title>
+  <meta name="description" content="Os alunos da turma 2026 da Católica SC que contribuíram com o Hockey de Robôs, com a coordenação da extensão e o professor do PAC.">
+  <meta name="theme-color" content="#9b1536">
+  <link rel="preload" href="fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/alunos.json" as="fetch" type="application/json" crossorigin>
+  <link rel="stylesheet" href="zine.css">
+  <style>
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 420px); align-items: center; gap: 24px; padding-top: clamp(28px, 5vw, 56px); }
+    .hero h1 { max-width: 13ch; }
+    .hero .lead { max-width: 52ch; }
+    #turma { margin-bottom: 26px; }
+    .crew { position: relative; width: min(400px, 72vw); justify-self: center; }
+    .crew .pair svg { width: 100%; height: auto; }
+    .crew .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: end; }
+    .crew .pair svg:first-child { transform: rotate(-6deg); }
+    .crew .pair svg:last-child { transform: rotate(5deg) translateY(-8px); }
+    .crew .sign { position: absolute; left: 50%; top: -6%; transform: translateX(-50%) rotate(-3deg); background: var(--paper); padding: 8px 18px; font: 400 clamp(1.2rem, 2vw, 1.6rem)/1 var(--hand); color: var(--marker); white-space: nowrap; }
+
+    .faculty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: 8px; }
+    .sig { position: relative; margin: 0; padding: 0 0 18px; }
+    .sig::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--squiggle-ink) left center / 100% 10px no-repeat; }
+    .sig b { display: block; font: 400 clamp(1.5rem, 2.6vw, 2.15rem)/1.15 var(--hand); color: var(--ink); }
+    .sig span { display: block; margin: 8px 0 4px; font-weight: 700; color: var(--marker); }
+    .credit { margin: 28px 0 0; color: var(--ink-soft); font-weight: 600; max-width: 70ch; }
+    .credit a { font-weight: 700; }
+    .meta { margin: 10px 0 0; color: var(--ink-soft); font-weight: 600; }
+
+    .finder { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin-top: 28px; }
+    .finder label { display: block; font: 400 1.35rem/1.1 var(--hand); color: var(--marker); margin-bottom: 8px; }
+    .field-frame { display: block; width: min(420px, 82vw); }
+    .finder input {
+      font: 600 1.05rem/1.2 var(--body); color: var(--ink);
+      width: 100%; padding: 14px 18px; border: 0; background: transparent; border-radius: 8px;
+    }
+    .finder input::placeholder { color: #6e6873; }
+    .finder input:focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; }
+    .count { margin: 0; color: var(--ink-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .sheet { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 52px) 26px; transform: rotate(-.4deg); margin-top: 8px; }
+    .sheet::after { content: ""; position: absolute; top: -13px; left: 12%; width: 110px; height: 26px; transform: rotate(-4deg); background: rgba(236, 146, 139, .55); }
+    .signoff { margin: 18px 0 0; padding-top: 16px; font: 400 1.35rem/1.2 var(--hand); color: var(--marker); text-align: right; position: relative; }
+    .signoff::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--squiggle-ink) left center / 100% 10px no-repeat; opacity: .5; }
+    .roll { columns: 3 260px; column-gap: clamp(24px, 4vw, 56px); }
+    .group { break-inside: avoid; margin: 0 0 22px; }
+    .group h3 { font-size: 1.9rem; color: var(--marker); line-height: 1; margin-bottom: 6px; }
+    .group ul { list-style: none; margin: 0; padding: 0; }
+    .group li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: baseline; padding: 5px 0; font-weight: 600; font-size: 1.05rem; }
+    .group li svg { width: 16px; height: 16px; transform: translateY(2px); }
+    .group li mark { padding: 0 .1em; }
+    .empty { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; padding: 18px 22px; max-width: 620px; }
+    .empty p { margin: 0; }
+    .empty strong { display: block; font: 400 1.3rem/1.2 var(--hand); color: var(--marker); }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .crew { width: min(280px, 70vw); margin-top: 36px; }
+      .faculty { grid-template-columns: 1fr; }
+      .sheet { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <symbol id="robo" viewBox="0 0 120 120">
+    <rect x="6" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <rect x="98" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <path d="M20 21h27v25h26V21h27c4 0 7 3 7 7v74c0 4-3 7-7 7H20c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#ffd21f" stroke="#282828" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M17 32v66M103 32v66" style="stroke:var(--team,#1f6fc4)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M33 58l17 6M87 58l-17 6" stroke="#282828" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="76" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="46" cy="76" r="4.5" fill="#d42b1e"/><circle cx="78" cy="76" r="4.5" fill="#d42b1e"/>
+    <circle cx="46.5" cy="76.5" r="2" fill="#282828"/><circle cx="78.5" cy="76.5" r="2" fill="#282828"/>
+    <path d="M52 92q8 6 16 0" fill="none" stroke="#282828" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="3" fill="#00c46a"/>
+  </symbol>
+  <symbol id="estrela" viewBox="0 0 16 16">
+    <path d="M8 1.5l1.8 4.2 4.6.4-3.5 3 1.1 4.5L8 11.2 4 13.6l1.1-4.5-3.5-3 4.6-.4z" fill="none" stroke="#9b1536" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="zine-head">
+  <a class="wordmark" href="/" aria-label="Hockey de Robôs, voltar ao jogo">
+    <svg aria-hidden="true" style="--team:#1f6fc4"><use href="#robo"/></svg>
+    <span><b>Hockey de Robôs</b><small>Católica SC · 2026</small></span>
+  </a>
+  <nav class="zine-nav" aria-label="Principal">
+    <a href="/guia">Como jogar</a>
+    <a href="/alunos" aria-current="page">Quem fez</a>
+    <a class="btn" href="/">Jogar agora
+      <svg viewBox="0 0 22 14" aria-hidden="true"><path d="M2 7h16M12 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="wrap hero" aria-labelledby="titulo">
+    <div>
+      <h1 id="titulo"><span class="swipe">Quem fez</span> o Hockey de Robôs</h1>
+      <p class="lead">Os alunos da turma 2026 da Católica SC que contribuíram com o jogo, com a coordenação da extensão de Mirian Bernadete Bertoldi Oberziner e o professor do PAC Luiz Almeida Junior.</p>
+      <p class="meta" id="meta" hidden></p>
+      <div class="finder">
+        <div>
+          <label for="busca">Ache seu nome</label>
+          <span class="field-frame box"><input id="busca" type="search" placeholder="Nome ou sobrenome" autocomplete="off" spellcheck="false" aria-describedby="contagem" aria-controls="lista"></span>
+        </div>
+        <p class="count" id="contagem" aria-live="polite">Carregando a turma…</p>
+      </div>
+    </div>
+    <div class="crew" aria-hidden="true">
+      <span class="sign box">Turma 2026</span>
+      <div class="pair">
+        <svg viewBox="0 0 120 120" style="--team:#1f6fc4"><use href="#robo"/></svg>
+        <svg viewBox="0 0 120 120" style="--team:#c0352f"><use href="#robo"/></svg>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wrap section" aria-labelledby="turma">
+    <div class="section-head"><h2 id="turma" class="squiggle">A turma</h2></div>
+    <div class="sheet box note-paper">
+      <div class="roll" id="lista"></div>
+      <p class="signoff">Assinado: turma 2026 da Católica SC</p>
+    </div>
+    <div class="empty box" id="vazio" hidden>
+      <svg viewBox="0 0 120 120" aria-hidden="true" style="--team:#c0352f"><use href="#robo"/></svg>
+      <p><strong>Ninguém com esse nome por aqui.</strong><span id="vazio-texto">Confira a grafia ou procure só pelo sobrenome.</span></p>
+    </div>
+    <noscript><p>Ative o JavaScript para ver a lista, ou abra <a href="data/alunos.json">a lista de nomes</a>.</p></noscript>
+  </section>
+
+  <section class="wrap section" aria-labelledby="orientacao">
+    <div class="section-head"><h2 id="orientacao" class="squiggle">Coordenação e orientação</h2></div>
+    <div class="faculty">
+      <p class="sig"><b>Mirian Bernadete Bertoldi Oberziner</b><span>Coordenadora da extensão</span></p>
+      <p class="sig"><b>Luiz Almeida Junior</b><span>Professor do PAC</span></p>
+    </div>
+    <p class="credit">A primeira versão do código do jogo foi escrita por Lucas Heiler (<a href="https://github.com/LucasHeiler24" rel="noopener">@LucasHeiler24</a>). O código completo está no <a href="https://github.com/LucasHeiler24/projeto_hockey" rel="noopener">repositório do projeto</a>.</p>
+  </section>
+</main>
+
+<footer class="zine-foot">
+  <p><strong>Agora é sua vez de entrar em campo.</strong><br>Crie uma sala e chame a turma.</p>
+  <a class="btn" href="/">Jogar agora</a>
+</footer>
+
+<script src="zine.js" defer></script>
+<script src="alunos.js" defer></script>
+</body>
+</html>

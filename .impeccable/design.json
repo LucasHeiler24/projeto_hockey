@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: Hockey de Robôs",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#3b3b3b",
+          "#5e5e5e",
+          "#868686",
+          "#adadad",
+          "#d2d2d2",
+          "#ececec",
+          "#ffffff"
+        ]
+      },
+      "note-paper": {
+        "role": "neutral",
+        "displayName": "Note Paper",
+        "canonical": "#fffdf5",
+        "tonalRamp": [
+          "#23211a",
+          "#403d31",
+          "#625e4d",
+          "#89846f",
+          "#b0ab95",
+          "#d4d0bd",
+          "#efecdf",
+          "#fffdf5"
+        ]
+      },
+      "ruled-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "rgba(155, 21, 54, 0.07)",
+        "tonalRamp": [
+          "rgba(155,21,54,0.07)",
+          "rgba(155,21,54,0.10)",
+          "rgba(155,21,54,0.14)",
+          "rgba(155,21,54,0.20)",
+          "rgba(155,21,54,0.28)",
+          "rgba(155,21,54,0.38)",
+          "rgba(155,21,54,0.50)",
+          "rgba(155,21,54,0.65)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Marker Ink",
+        "canonical": "#282828",
+        "tonalRamp": [
+          "#141414",
+          "#282828",
+          "#3f3f3f",
+          "#5a5a5a",
+          "#767676",
+          "#9c9c9c",
+          "#c6c6c6",
+          "#ececec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#55505a",
+        "tonalRamp": [
+          "#1d1a1f",
+          "#332f36",
+          "#55505a",
+          "#6e6873",
+          "#8b8590",
+          "#aaa5ae",
+          "#e1dfe4",
+          "#eeedf0"
+        ]
+      },
+      "marker": {
+        "role": "primary",
+        "displayName": "Católica Marker Burgundy",
+        "canonical": "#9b1536",
+        "tonalRamp": [
+          "#790f2a",
+          "#89111e",
+          "#9b1536",
+          "#ab002a",
+          "#c94444",
+          "#cd4a51",
+          "#ec928b",
+          "#f6d5d8"
+        ]
+      },
+      "marker-deep": {
+        "role": "primary",
+        "displayName": "Dried Marker",
+        "canonical": "#790f2a",
+        "tonalRamp": [
+          "#3a0613",
+          "#560b1e",
+          "#790f2a",
+          "#9b1536",
+          "#c94444",
+          "#ec928b",
+          "#f6d5d8",
+          "#fcf0f1"
+        ]
+      },
+      "swipe": {
+        "role": "secondary",
+        "displayName": "Highlighter Pink",
+        "canonical": "#f6d5d8",
+        "tonalRamp": [
+          "#5a1f25",
+          "#8a3a42",
+          "#b8606a",
+          "#d98f96",
+          "#ecb3b8",
+          "#f6d5d8",
+          "#fae6e8",
+          "#fdf4f5"
+        ]
+      },
+      "swipe-strong": {
+        "role": "secondary",
+        "displayName": "Strong Highlighter",
+        "canonical": "#ec928b",
+        "tonalRamp": [
+          "#4f1c18",
+          "#7b302a",
+          "#a84a42",
+          "#cd6c63",
+          "#ec928b",
+          "#f3b6b0",
+          "#f8d6d3",
+          "#fcefee"
+        ]
+      },
+      "robot-yellow": {
+        "role": "tertiary",
+        "displayName": "Robot Yellow",
+        "canonical": "#ffd21f",
+        "tonalRamp": [
+          "#3d3000",
+          "#665100",
+          "#947600",
+          "#c49e00",
+          "#ffd21f",
+          "#ffe06b",
+          "#ffeda8",
+          "#fff8dc"
+        ]
+      },
+      "team-blue": {
+        "role": "tertiary",
+        "displayName": "Time Azul",
+        "canonical": "#1f6fc4",
+        "tonalRamp": [
+          "#0a2240",
+          "#103a6b",
+          "#17549a",
+          "#1f6fc4",
+          "#4f92d8",
+          "#84b5e6",
+          "#b9d5f1",
+          "#e6f0fa"
+        ]
+      },
+      "team-red": {
+        "role": "tertiary",
+        "displayName": "Time Vermelho",
+        "canonical": "#c0352f",
+        "tonalRamp": [
+          "#3d0f0d",
+          "#661a17",
+          "#932621",
+          "#c0352f",
+          "#d6625d",
+          "#e5918d",
+          "#f0bebb",
+          "#fae9e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page h1 only, in ink, one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and rule h2 in burgundy, usually with the marker squiggle."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "TOC heading and h3 at rest; name-roll letters run larger (1.9rem)."
+      },
+      "title-panel": {
+        "displayName": "Title Panel",
+        "purpose": "Comic-panel titles in burgundy, step number in ink."
+      },
+      "sign-off": {
+        "displayName": "Sign-off",
+        "purpose": "Bold first line of the footer, in ink."
+      },
+      "hand-note": {
+        "displayName": "Hand Note",
+        "purpose": "Short marker call-outs: aside headings, finder label, bubbles, signs, sheet sign-off, signatures, key caps."
+      },
+      "hand-link": {
+        "displayName": "Hand Link",
+        "purpose": "Marker text link for secondary actions."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One intro paragraph under the h1."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text; 68-72ch measure in the rules article."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Short soft-ink line beside a hero hand-link."
+      },
+      "nav-compact": {
+        "displayName": "Nav Compact",
+        "purpose": "Header nav links on phones (<=640px)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pill text only."
+      },
+      "label-compact": {
+        "displayName": "Label Compact",
+        "purpose": "Header pill on phones and the drawn CRIAR SALA fragment."
+      },
+      "label-caps": {
+        "displayName": "Label Caps",
+        "purpose": "Table column headers only."
+      }
+    },
+    "shadows": [],
+    "filters": [
+      {
+        "name": "rough",
+        "value": "<filter id=\"rough\" x=\"-4%\" y=\"-8%\" width=\"108%\" height=\"116%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter>",
+        "purpose": "Defined once per page; bends every frame and pill outline so it reads as a marker stroke. Applied only to the ::before outline layer, never to content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing in the zine: draw-on, swipe, button tilt, nav underline."
+      },
+      {
+        "name": "drawn-default",
+        "value": "hidden start state only under html.js-anim, added by zine.js unless prefers-reduced-motion, navigator.webdriver, or no IntersectionObserver",
+        "purpose": "The page ships fully drawn; a blocked script, automation or reduced motion keep every stroke visible."
+      },
+      {
+        "name": "doodle-draw",
+        "value": "stroke-dashoffset var(--len) -> 0, 1.1s ease-out, once on entry",
+        "purpose": "Signature draw-on of arrows, sparks, pointers and timeline (IntersectionObserver, rootMargin bottom -12%)."
+      },
+      {
+        "name": "swipe-reveal",
+        "value": "background-size 0% -> 100% 62%, 0.9s ease-out, 0.15s delay, once",
+        "purpose": "Highlighter swipe behind a key word in a heading."
+      },
+      {
+        "name": "button-tilt",
+        "value": "transform rotate(-1.5deg) translateY(-2px), 0.25s ease-out",
+        "purpose": "Pill hover."
+      },
+      {
+        "name": "nav-underline",
+        "value": "background-size 0 -> 100% 10px, 0.45s ease-out",
+        "purpose": "Burgundy squiggle grows under hovered or current nav link."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions none; strokes and swipes rendered drawn",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "header-compact",
+        "value": "640px"
+      },
+      {
+        "name": "stack",
+        "value": "820px"
+      },
+      {
+        "name": "panels-2up",
+        "value": "1080px"
+      },
+      {
+        "name": "container-max",
+        "value": "1440px"
+      }
+    ],
+    "scope": {
+      "governs": [
+        "public/guia.html",
+        "public/alunos.html",
+        "public/zine.css",
+        "public/zine.js",
+        "public/alunos.js"
+      ],
+      "notYetMigrated": [
+        "public/index.html",
+        "public/style.css",
+        "public/game.js"
+      ],
+      "planned": "Issue #10 (PRODUCT.md principle 3, decided 2026-12-03): the game's menus (home, lobby, result) and in-match scoreboard adopt this zine system and the arena becomes light zine paper; robots and puck keep their current drawing. Not shipped yet, so not documented as tokens.",
+      "note": "Until #10 ships the game screens still carry the older dark teal arena look; don't bring it into the zine pages."
+    },
+    "cornerSet": {
+      "values": [
+        "5px",
+        "6px",
+        "7px",
+        "8px",
+        "9px"
+      ],
+      "frame": "6px 9px 5px 8px",
+      "key": "6px 8px 5px 7px",
+      "purpose": "Hand-drawn corners are uneven per corner, drawn from this set; never a single uniform radius on a frame."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Burgundy hand-inked pill for the one main action of a region (Jogar agora).",
+      "html": "<svg width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"rough\" x=\"-4%\" y=\"-8%\" width=\"108%\" height=\"116%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></svg><a class=\"ds-btn\" href=\"#\">Jogar agora <svg viewBox=\"0 0 22 14\" aria-hidden=\"true\"><path d=\"M2 7h16M12 2l6 5-6 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 800 1rem/1 \"Poppins\", \"Montserrat\", sans-serif; letter-spacing: .01em; color: #fff; padding: 14px 26px; text-decoration: none; transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { width: 22px; height: 14px; } .ds-btn::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #9b1536; border: 2.6px solid #282828; border-radius: 1000px; filter: url(#rough); transition: background-color .2s; } .ds-btn:hover { transform: rotate(-1.5deg) translateY(-2px); } .ds-btn:hover::before { background: #790f2a; } .ds-btn:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Paper pill used as a footer's single cross-link; never beside a filled pill. Highlighter fill on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Ver quem fez</a>",
+      "css": ".ds-btn-ghost { position: relative; isolation: isolate; display: inline-flex; align-items: center; font: 800 1rem/1 \"Poppins\", \"Montserrat\", sans-serif; letter-spacing: .01em; color: #282828; padding: 14px 26px; text-decoration: none; transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-radius: 1000px; filter: url(#rough); transition: background-color .2s; } .ds-btn-ghost:hover { transform: rotate(-1.5deg) translateY(-2px); } .ds-btn-ghost:hover::before { background: #f6d5d8; } .ds-btn-ghost:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Hand Link",
+      "kind": "button",
+      "refersTo": "hand-link",
+      "description": "Secondary action written in marker over a burgundy squiggle, with a drawn arrow, so the pill stays the one primary action.",
+      "html": "<a class=\"ds-hand-link\" href=\"#\">Abrir o jogo<svg viewBox=\"0 0 26 16\" aria-hidden=\"true\"><path d=\"M2 9C8 6 14 10 22 8M16 2l7 6-7 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-hand-link { display: inline-flex; align-items: center; gap: 8px; font: 400 1.3rem/1 \"Permanent Marker\", cursive; color: #9b1536; text-decoration: none; padding-bottom: 10px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q14 2 26 7 T50 7 T74 6 T98 7 T118 5' fill='none' stroke='%239b1536' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") left bottom / 100% 10px no-repeat; } .ds-hand-link svg { width: 26px; height: 16px; } .ds-hand-link:hover { color: #790f2a; } .ds-hand-link:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Hand-drawn Frame",
+      "kind": "card",
+      "refersTo": "frame-box",
+      "description": "The comic panel: ink outline bent by #rough, uneven corners, slight tilt.",
+      "html": "<div class=\"ds-box\"><h3 class=\"ds-box-title\"><span>1.</span>Crie a sala</h3><p>Na tela inicial, clique em <mark class=\"ds-mark\">Criar sala</mark>.</p></div>",
+      "css": ".ds-box { position: relative; isolation: isolate; padding: 22px 20px 20px; max-width: 300px; transform: rotate(-.8deg); font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-box::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-box p { margin: 0; } .ds-box-title { margin: 0 0 10px; font: 400 clamp(1.4rem, 2vw, 1.7rem)/1.05 \"Permanent Marker\", cursive; color: #9b1536; } .ds-box-title span { color: #282828; margin-right: .2em; } .ds-mark { background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M7 11 Q60 4 118 8 T194 8 l-3 5 5 4 -4 6 4 5 -3 5 Q148 35 92 31 T6 33 l3-5 -5-5 4-5 -4-5 4-4z' fill='%23f6d5d8'/%3E%3C/svg%3E\") center / 100% 100% no-repeat; color: inherit; padding: 0 .14em; margin: 0 -.14em; }"
+    },
+    {
+      "name": "Credits Sheet",
+      "kind": "card",
+      "refersTo": "frame-sheet",
+      "description": "The class roll on a taped, tilted note-paper sheet with a signed closing line.",
+      "html": "<div class=\"ds-sheet\"><ul><li>Ana Souza</li><li>Bruno Lima</li><li>Carla Dias</li></ul><p class=\"ds-signoff\">Assinado: turma 2026 da Católica SC</p></div>",
+      "css": ".ds-sheet { position: relative; isolation: isolate; padding: 36px 32px 26px; max-width: 460px; margin-top: 16px; transform: rotate(-.4deg); font: 600 1.05rem/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-sheet::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fffdf5; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-sheet::after { content: \"\"; position: absolute; top: -13px; left: 12%; width: 110px; height: 26px; transform: rotate(-4deg); background: rgba(236, 146, 139, .55); } .ds-sheet ul { list-style: none; margin: 0; padding: 0; } .ds-sheet li { padding: 5px 0; } .ds-signoff { position: relative; margin: 18px 0 0; padding-top: 16px; font: 400 1.35rem/1.2 \"Permanent Marker\", cursive; color: #9b1536; text-align: right; } .ds-signoff::before { content: \"\"; position: absolute; left: 0; right: 0; top: 0; height: 10px; opacity: .5; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q40 2 90 5 T190 4.5 T300 6 T420 4 T520 5.5 T599 4' fill='none' stroke='%23282828' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") left center / 100% 10px no-repeat; }"
+    },
+    {
+      "name": "Robot Aside",
+      "kind": "custom",
+      "refersTo": "frame-note",
+      "description": "Note-paper tip with a robot and a short marker call-out.",
+      "html": "<div class=\"ds-aside\"><svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><path d=\"M20 21h27v25h26V21h27c4 0 7 3 7 7v74c0 4-3 7-7 7H20c-4 0-7-3-7-7V28c0-4 3-7 7-7z\" fill=\"#ffd21f\" stroke=\"#282828\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M17 32v66M103 32v66\" stroke=\"#c0352f\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"75\" r=\"9\" fill=\"#fff\" stroke=\"#282828\" stroke-width=\"2.5\"/><circle cx=\"76\" cy=\"75\" r=\"9\" fill=\"#fff\" stroke=\"#282828\" stroke-width=\"2.5\"/><path d=\"M52 92q8 6 16 0\" fill=\"none\" stroke=\"#282828\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg><p><strong>Psiu!</strong>O ★ ao lado do nome mostra quem manda na sala.</p></div>",
+      "css": ".ds-aside { position: relative; isolation: isolate; display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 14px 20px; max-width: 460px; transform: rotate(-1deg); font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-aside::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fffdf5; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-aside p { margin: 0; } .ds-aside strong { display: block; font: 400 1.2rem/1.2 \"Permanent Marker\", cursive; color: #9b1536; }"
+    },
+    {
+      "name": "Name Finder",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Search field framed by a hand-drawn outline, with a marker label.",
+      "html": "<div class=\"ds-finder\"><label for=\"ds-busca\">Ache seu nome</label><span class=\"ds-field\"><input id=\"ds-busca\" type=\"search\" placeholder=\"Nome ou sobrenome\"></span></div>",
+      "css": ".ds-finder label { display: block; font: 400 1.35rem/1.1 \"Permanent Marker\", cursive; color: #9b1536; margin-bottom: 8px; } .ds-field { position: relative; isolation: isolate; display: block; width: min(420px, 82vw); } .ds-field::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-field input { font: 600 1.05rem/1.2 \"Montserrat\", system-ui, sans-serif; color: #282828; width: 100%; padding: 14px 18px; border: 0; background: transparent; border-radius: 8px; } .ds-field input::placeholder { color: #6e6873; } .ds-field input:focus-visible { outline: 3px solid #9b1536; outline-offset: 3px; }"
+    },
+    {
+      "name": "Zine Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Ink links; a burgundy squiggle grows under the hovered and current link.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Como jogar</a><a href=\"#\">Quem fez</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 28px; font: 700 17px/1.6 \"Montserrat\", system-ui, sans-serif; } .ds-nav a { color: #282828; text-decoration: none; padding: 4px 0 10px; white-space: nowrap; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q14 2 26 7 T50 7 T74 6 T98 7 T118 5' fill='none' stroke='%239b1536' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") left bottom / 0 10px no-repeat; transition: background-size .45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { background-size: 100% 10px; } .ds-nav a[aria-current=\"page\"] { color: #9b1536; } .ds-nav a:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Highlighter Swipe",
+      "kind": "custom",
+      "description": "Ragged pink swipe behind a key word in a heading, drawn once on entry; inline mark uses the same swipe with negative side margins.",
+      "html": "<h2 class=\"ds-h\">Como <span class=\"ds-swipe\">jogar</span> em 1 minuto</h2><p class=\"ds-p\">Clique em <mark class=\"ds-mark\">Criar sala</mark>, e pronto.</p>",
+      "css": ".ds-h { margin: 0; font: 400 2.6rem/1.05 \"Permanent Marker\", cursive; color: #282828; } .ds-swipe { color: #9b1536; padding: 0 .1em; margin: 0 -.1em; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M7 11 Q60 4 118 8 T194 8 l-3 5 5 4 -4 6 4 5 -3 5 Q148 35 92 31 T6 33 l3-5 -5-5 4-5 -4-5 4-4z' fill='%23f6d5d8'/%3E%3C/svg%3E\") left 70% / 100% 62% no-repeat; } .ds-p { font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-mark { background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M7 11 Q60 4 118 8 T194 8 l-3 5 5 4 -4 6 4 5 -3 5 Q148 35 92 31 T6 33 l3-5 -5-5 4-5 -4-5 4-4z' fill='%23f6d5d8'/%3E%3C/svg%3E\") center / 100% 100% no-repeat; color: inherit; padding: 0 .14em; margin: 0 -.14em; }"
+    },
+    {
+      "name": "Key Cap",
+      "kind": "custom",
+      "description": "Drawn keyboard key with a heavier bottom stroke; letters in marker, arrows as inline SVG.",
+      "html": "<span class=\"ds-key\">W</span><span class=\"ds-key\">A</span><kbd class=\"ds-kbd\" aria-label=\"seta para cima\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 17V4M4 9l6-6 6 6\" fill=\"none\" stroke=\"#282828\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></kbd>",
+      "css": ".ds-key { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 42px; height: 44px; margin-right: 6px; font: 400 1.3rem/1 \"Permanent Marker\", cursive; color: #282828; vertical-align: middle; } .ds-key::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-bottom-width: 5px; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-kbd { position: relative; isolation: isolate; display: inline-block; padding: 6px 10px; vertical-align: middle; } .ds-kbd svg { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; } .ds-kbd::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.2px solid #282828; border-bottom-width: 4px; border-radius: 6px 8px 5px 7px; filter: url(#rough); }",
+      "refersTo": "key-cap"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Classmate's Zine",
+    "overview": "The content pages (Guia, Alunos) look like a zine a classmate drew in marker on notebook paper. Everything structural is a hand stroke: frames, underlines, rules, arrows and highlighter swipes are SVG paths, or CSS outlines bent by one shared displacement filter. Type does the talking in two voices. Permanent Marker is the drawn voice for headings, asides and hand-written links. Montserrat is the readable voice for everything a person has to actually read. The game's own yellow robots are the cast. They point, hold signs and give tips, so the pages feel like part of the game and not a help center bolted onto it.\n\nThe page is white ruled paper with a faint burgundy line every 32px. Density stays loose. Panels, notes and the credits sheet sit slightly tilted, as if pasted in. Católica SC burgundy is the marker colour, so the institution frames the project without a corporate template. Motion is limited to drawing: strokes and swipes draw on once as they scroll into view and then stay put. The page ships drawn; only a running script that can animate hides the strokes first.\n\n**Scope.** What ships today: this world governs the content pages (`public/guia.html`, `public/alunos.html`, `public/zine.css`, `public/zine.js`, `public/alunos.js`). The game screens (`public/index.html`, `public/style.css`, `public/game.js`) still carry their older dark teal arena look and are not described here. Planned (PRODUCT.md principle 3, decided 2026-12-03, issue #10): the game's menus (home, lobby, result) and the in-match scoreboard adopt this zine system, and the arena becomes light zine paper; the robots and puck keep their current drawing. Until that issue ships, don't bring arena tokens into the zine pages, and when it does, migrate the game to these tokens rather than mixing the two. The pages meet the game at the links \"Como jogar\" / \"Quem fez\" on the game home and \"Jogar agora\" on every zine page.",
+    "keyCharacteristics": [
+      "White notebook paper with faint burgundy ruled lines; ink marker strokes with a slight wobble.",
+      "One shared `#rough` SVG displacement filter bends every frame outline, while the content inside stays crisp.",
+      "Burgundy marker for headings, step numbers, links, arrows and underlines; pink highlighter behind key words.",
+      "Permanent Marker headings over Montserrat body, with one Poppins 800 pill per region for the main action and marker hand-links for the rest.",
+      "The game's yellow robot (`#robo` symbol, team colour via `--team`) is the only illustration character.",
+      "Draw-on motion only, played once; the static default is fully drawn."
+    ],
+    "rules": [
+      {
+        "name": "The One Pen Rule",
+        "body": "Burgundy is the only accent pen. Headings, links, numbers, arrows and underlines share it, and no second accent hue enters the UI chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Robots Own Yellow Rule",
+        "body": "Robot yellow and the team blue/red appear only inside drawings of the game (robots, puck, field, slot labels). They never tint buttons, backgrounds or text emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Permanent Marker is for headings, signatures, hand-links and short asides (a few words). Anything you must read to play goes in Montserrat. Don't use the marker for body text, lists or table cells, except key caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Not Plastic Rule",
+        "body": "Depth is shown with tilt, tape, a warmer paper and a heavier bottom stroke. Never with drop shadows or blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Drawn Line Rule",
+        "body": "Every visible line is a stroke: an SVG path, or an outline under `#rough`. An unfiltered CSS border or `hr` is a defect in this world. Focus outlines are the one exception: they stay crisp for accessibility.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Filter Rule",
+        "body": "Each page defines `#rough` once (with `#robo`) in a hidden inline SVG, and every frame refers to it. Don't create per-component filters.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** draw every frame as a 2.6px ink outline on `::before` under the shared `#rough` filter, with uneven per-corner radii from the 5–9px hand set (6px 9px 5px 8px on frames).",
+      "**Do** keep burgundy (#9b1536) as the single accent pen for headings, links, numbers, arrows, underlines and the primary pill.",
+      "**Do** give each region at most one pill and write every other action as a hand-link.",
+      "**Do** set anything that must be read to play in Montserrat 17px/1.6, and keep Permanent Marker for headings, hand-links and short asides.",
+      "**Do** let the game's yellow robots carry the illustration, with team colour via `--team`.",
+      "**Do** ship the page drawn and add the hidden start state only from script (`html.js-anim`), playing draw-on once on entry.",
+      "**Do** quote real game UI labels exactly (for example \"＋ CRIAR SALA\", ★ for the host), highlighted with `mark`."
+    ],
+    "donts": [
+      "**Don't** use drop shadows, blur or glassy surfaces; depth is tilt, tape and paper tone.",
+      "**Don't** draw unfiltered CSS borders or `hr` rules; use the squiggle strokes or a `#rough` outline (focus rings excepted).",
+      "**Don't** use robot yellow or the team colours as UI accents, backgrounds or text emphasis.",
+      "**Don't** bring the old arena look (dark #0b0f14, teal, Orbitron/Rajdhani, glows) into the zine pages; the game moves toward the zine, not the reverse.",
+      "**Don't** put two pills side by side or use a pill for a secondary action.",
+      "**Don't** loop or replay animations, or animate anything except stroke draw-on, swipe reveal, button tilt and nav underline growth.",
+      "**Don't** set body copy, lists or table cells in Permanent Marker."
+    ]
+  }
+}
