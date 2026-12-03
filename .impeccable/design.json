@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T12:00:00Z",
+  "generatedAt": "2026-12-03T18:00:00Z",
   "title": "Design System: Hockey de Robôs",
   "extensions": {
     "colorMeta": {
@@ -183,6 +183,111 @@
           "#f0bebb",
           "#fae9e8"
         ]
+      },
+      "placeholder-ink": {
+        "role": "neutral",
+        "displayName": "Placeholder Ink",
+        "canonical": "#6e6873",
+        "tonalRamp": [
+          "#1d1a1f",
+          "#332f36",
+          "#55505a",
+          "#6e6873",
+          "#8b8590",
+          "#aaa5ae",
+          "#e1dfe4",
+          "#eeedf0"
+        ]
+      },
+      "placeholder-marker": {
+        "role": "neutral",
+        "displayName": "Placeholder Marker",
+        "canonical": "#8a6b73",
+        "tonalRamp": [
+          "#241a1d",
+          "#3e2e33",
+          "#5e4950",
+          "#8a6b73",
+          "#a68c93",
+          "#c3b0b5",
+          "#e0d5d8",
+          "#f4eef0"
+        ]
+      },
+      "golden": {
+        "role": "tertiary",
+        "displayName": "Golden",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#2b1c00",
+          "#4a3000",
+          "#6b4600",
+          "#8a5a00",
+          "#b07a1f",
+          "#d1a256",
+          "#ebcd97",
+          "#faf0dc"
+        ]
+      },
+      "goal-mouth-red": {
+        "role": "tertiary",
+        "displayName": "Goal Mouth Red",
+        "canonical": "rgba(192, 53, 47, 0.12)",
+        "tonalRamp": [
+          "rgba(192,53,47,0.12)",
+          "rgba(192,53,47,0.2)",
+          "rgba(192,53,47,0.3)",
+          "rgba(192,53,47,0.42)",
+          "rgba(192,53,47,0.55)",
+          "rgba(192,53,47,0.7)",
+          "rgba(192,53,47,0.85)",
+          "#c0352f"
+        ]
+      },
+      "goal-mouth-blue": {
+        "role": "tertiary",
+        "displayName": "Goal Mouth Blue",
+        "canonical": "rgba(31, 111, 196, 0.12)",
+        "tonalRamp": [
+          "rgba(31,111,196,0.12)",
+          "rgba(31,111,196,0.2)",
+          "rgba(31,111,196,0.3)",
+          "rgba(31,111,196,0.42)",
+          "rgba(31,111,196,0.55)",
+          "rgba(31,111,196,0.7)",
+          "rgba(31,111,196,0.85)",
+          "#1f6fc4"
+        ]
+      },
+      "veil-countdown": {
+        "role": "neutral",
+        "displayName": "Countdown Veil",
+        "canonical": "rgba(255, 255, 255, 0.72)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.2)",
+          "rgba(255,255,255,0.3)",
+          "rgba(255,255,255,0.4)",
+          "rgba(255,255,255,0.5)",
+          "rgba(255,255,255,0.6)",
+          "rgba(255,255,255,0.72)",
+          "rgba(255,255,255,0.85)",
+          "#ffffff"
+        ]
+      },
+      "veil-pause": {
+        "role": "neutral",
+        "displayName": "Pause Veil",
+        "canonical": "rgba(255, 255, 255, 0.4)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.2)",
+          "rgba(255,255,255,0.3)",
+          "rgba(255,255,255,0.4)",
+          "rgba(255,255,255,0.5)",
+          "rgba(255,255,255,0.6)",
+          "rgba(255,255,255,0.72)",
+          "rgba(255,255,255,0.85)",
+          "#ffffff"
+        ]
       }
     },
     "typographyMeta": {
@@ -212,7 +317,7 @@
       },
       "hand-link": {
         "displayName": "Hand Link",
-        "purpose": "Marker text link for secondary actions."
+        "purpose": "Marker text link for secondary actions, including the lobby's Sair da sala."
       },
       "lead": {
         "displayName": "Lead",
@@ -236,11 +341,51 @@
       },
       "label-compact": {
         "displayName": "Label Compact",
-        "purpose": "Header pill on phones and the drawn CRIAR SALA fragment."
+        "purpose": "Header pill on phones, the lobby slot pill and the drawn CRIAR SALA fragment."
       },
       "label-caps": {
         "displayName": "Label Caps",
-        "purpose": "Table column headers only."
+        "purpose": "Table column headers and lobby slot roles (ATK / ALA / GOL)."
+      },
+      "display-score": {
+        "displayName": "Display Score",
+        "purpose": "Final score on the result sheet, team-coloured digits."
+      },
+      "headline-lobby": {
+        "displayName": "Headline Lobby",
+        "purpose": "Lobby h1 'Sala XXXXX' with the swiped room code."
+      },
+      "headline-result": {
+        "displayName": "Headline Result",
+        "purpose": "Result title, coloured by the winner (golden for a draw)."
+      },
+      "hud-score": {
+        "displayName": "HUD Score",
+        "purpose": "Live team scores at the HUD edges, team-coloured."
+      },
+      "hud-timer": {
+        "displayName": "HUD Timer",
+        "purpose": "Match clock, tabular; ink, team-red under 15s, golden for GOLDEN."
+      },
+      "title-team": {
+        "displayName": "Title Team",
+        "purpose": "Lobby team-box titles in ink with a team dot."
+      },
+      "code-entry": {
+        "displayName": "Code Entry",
+        "purpose": "The 5-letter room-code field, burgundy, +0.3em, uppercase."
+      },
+      "canvas-countdown": {
+        "displayName": "Canvas Countdown",
+        "purpose": "Countdown digit on the court, ink, above the centre circle."
+      },
+      "canvas-caption": {
+        "displayName": "Canvas Caption",
+        "purpose": "Countdown caption on the court, burgundy."
+      },
+      "canvas-label": {
+        "displayName": "Canvas Label",
+        "purpose": "Robot name labels under each robot, ink."
       }
     },
     "shadows": [],
@@ -255,7 +400,7 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing in the zine: draw-on, swipe, button tilt, nav underline."
+        "purpose": "The only easing in the zine: draw-on, swipe, button tilt, nav underline, goal flash."
       },
       {
         "name": "drawn-default",
@@ -283,6 +428,11 @@
         "purpose": "Burgundy squiggle grows under hovered or current nav link."
       },
       {
+        "name": "goal-flash",
+        "value": "keyframes goalpop 0.9s ease-out forwards: opacity 0 scale .6 -> 1 scale 1.08 (18%) -> scale 1 (30%) -> opacity 0",
+        "purpose": "One-shot GOL! pop over the court per goal; reduced motion shortens it to 0.01s."
+      },
+      {
         "name": "reduced-motion",
         "value": "transitions none; strokes and swipes rendered drawn",
         "purpose": "prefers-reduced-motion: reduce."
@@ -296,6 +446,10 @@
       {
         "name": "header-compact",
         "value": "640px"
+      },
+      {
+        "name": "game-stack",
+        "value": "760px"
       },
       {
         "name": "stack",
@@ -314,17 +468,32 @@
       "governs": [
         "public/guia.html",
         "public/alunos.html",
+        "public/alunos.js",
+        "public/index.html",
         "public/zine.css",
         "public/zine.js",
-        "public/alunos.js"
-      ],
-      "notYetMigrated": [
-        "public/index.html",
         "public/style.css",
         "public/game.js"
       ],
-      "planned": "Issue #10 (PRODUCT.md principle 3, decided 2026-12-03): the game's menus (home, lobby, result) and in-match scoreboard adopt this zine system and the arena becomes light zine paper; robots and puck keep their current drawing. Not shipped yet, so not documented as tokens.",
-      "note": "Until #10 ships the game screens still carry the older dark teal arena look; don't bring it into the zine pages."
+      "screens": [
+        "guia",
+        "alunos",
+        "home",
+        "lobby",
+        "name modal",
+        "match HUD + canvas",
+        "result"
+      ],
+      "legacyAliases": {
+        "--blue": "#1f6fc4 (team-blue)",
+        "--red": "#c0352f (team-red)",
+        "--gold": "#8a5a00 (golden)",
+        "--teal": "#9b1536 (marker)",
+        "--muted": "#55505a (ink-soft)",
+        "note": "Declared on :root in style.css only because game.js writes inline colours with these names; new code uses zine token names."
+      },
+      "keepsOwnDrawing": "Robots and puck keep their illustrated drawing (PRODUCT.md principle 3); the puck adds a 2px ink outline.",
+      "note": "The old dark arena (Orbitron/Rajdhani, dark teal) is removed from every screen."
     },
     "cornerSet": {
       "values": [
@@ -337,6 +506,18 @@
       "frame": "6px 9px 5px 8px",
       "key": "6px 8px 5px 7px",
       "purpose": "Hand-drawn corners are uneven per corner, drawn from this set; never a single uniform radius on a frame."
+    },
+    "arena": {
+      "surface": "600x800 canvas, CSS-scaled to fit #canvas-wrap with a 20px margin; drawn once into an offscreen cache per size.",
+      "paper": "{colors.note-paper}",
+      "ruling": "{colors.ruled-line}, 1px every 32px from y=31.5",
+      "courtInk": "{colors.ink}; boundary 3px inset 6px, centre line 2.5px, centre circle r=78, centre cross 12px; wobble amp 1.6 (lines), 1.4 (circle)",
+      "goalMouths": "54px-deep fills: {colors.goal-mouth-red} top, {colors.goal-mouth-blue} bottom; 8px solid team-colour stroke at the mouth (wobble amp 1)",
+      "posts": "{colors.marker} dots, r=7",
+      "veils": "{colors.veil-countdown} during countdown; {colors.veil-pause} during goal pause",
+      "countdown": "{typography.canvas-countdown} ink at centre-110px; {typography.canvas-caption} marker at centre+130px",
+      "ownRobotRing": "3px {colors.marker} circle at robot radius + 6",
+      "robotLabel": "{typography.canvas-label} ink, 16px under the robot"
     }
   },
   "components": [
@@ -418,43 +599,76 @@
       "html": "<span class=\"ds-key\">W</span><span class=\"ds-key\">A</span><kbd class=\"ds-kbd\" aria-label=\"seta para cima\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 17V4M4 9l6-6 6 6\" fill=\"none\" stroke=\"#282828\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></kbd>",
       "css": ".ds-key { position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 42px; height: 44px; margin-right: 6px; font: 400 1.3rem/1 \"Permanent Marker\", cursive; color: #282828; vertical-align: middle; } .ds-key::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-bottom-width: 5px; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-kbd { position: relative; isolation: isolate; display: inline-block; padding: 6px 10px; vertical-align: middle; } .ds-kbd svg { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; } .ds-kbd::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.2px solid #282828; border-bottom-width: 4px; border-radius: 6px 8px 5px 7px; filter: url(#rough); }",
       "refersTo": "key-cap"
+    },
+    {
+      "name": "Lobby Team Box",
+      "kind": "card",
+      "refersTo": "team-box",
+      "description": "Paper frame per team with role / name / slot-pill rows; the player's own row sits on the highlighter swipe, taken slots get a dashed ghost pill.",
+      "html": "<svg width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"rough\" x=\"-4%\" y=\"-8%\" width=\"108%\" height=\"116%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></svg><section class=\"ds-team\"><h2><span class=\"ds-dot\"></span>Time Azul</h2><div class=\"ds-slot\"><span class=\"ds-role\">ATK</span><span class=\"ds-name\" style=\"color:#1f6fc4\">Volt-X ★</span><button class=\"ds-slot-btn\" disabled>Ocupado</button></div><div class=\"ds-slot ds-mine\"><span class=\"ds-role\">ALA</span><span class=\"ds-name\" style=\"color:#1f6fc4\">Rafa</span><button class=\"ds-slot-btn\">✓ Você</button></div><div class=\"ds-slot\"><span class=\"ds-role\">GOL</span><span class=\"ds-name\" style=\"color:#55505a\">livre</span><button class=\"ds-slot-btn\">Entrar</button></div></section>",
+      "css": ".ds-team { position: relative; isolation: isolate; max-width: 420px; padding: 20px 22px 14px; transform: rotate(-.5deg); font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-team::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-team h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 400 clamp(1.5rem, 2.4vw, 1.9rem)/1.05 \"Permanent Marker\", cursive; color: #282828; } .ds-dot { width: 16px; height: 16px; border-radius: 50%; background: #1f6fc4; } .ds-slot { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 4px; } .ds-slot + .ds-slot::before { content: \"\"; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q40 2 90 5 T190 4.5 T300 6 T420 4 T520 5.5 T599 4' fill='none' stroke='%23282828' stroke-opacity='.28' stroke-width='2' stroke-dasharray='10 9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") left center / 100% 8px no-repeat; } .ds-mine { background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M7 11 Q60 4 118 8 T194 8 l-3 5 5 4 -4 6 4 5 -3 5 Q148 35 92 31 T6 33 l3-5 -5-5 4-5 -4-5 4-4z' fill='%23f6d5d8'/%3E%3C/svg%3E\") center / 100% 86% no-repeat; } .ds-role { font: 800 .85rem/1 \"Poppins\", \"Montserrat\", sans-serif; letter-spacing: .06em; color: #55505a; min-width: 38px; } .ds-name { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-slot-btn { position: relative; isolation: isolate; flex: none; font: 800 .9rem/1 \"Poppins\", \"Montserrat\", sans-serif; color: #282828; background: transparent; border: 0; padding: 9px 16px; cursor: pointer; } .ds-slot-btn::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.4px solid #282828; border-radius: 1000px; filter: url(#rough); } .ds-slot-btn:hover:not(:disabled)::before { background: #f6d5d8; } .ds-slot-btn:disabled { color: #55505a; cursor: not-allowed; } .ds-slot-btn:disabled::before { border-style: dashed; } .ds-mine .ds-slot-btn { color: #9b1536; } .ds-slot-btn:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Name Modal",
+      "kind": "input",
+      "refersTo": "name-modal",
+      "description": "Pilot-name prompt on a note-paper frame: burgundy marker title, framed Montserrat field, Confirmar pill.",
+      "html": "<svg width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"rough\" x=\"-4%\" y=\"-8%\" width=\"108%\" height=\"116%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></svg><div class=\"ds-modal\"><h2>Seu nome de piloto</h2><span class=\"ds-mfield\"><input type=\"text\" placeholder=\"Ex.: Volt-X\" maxlength=\"20\"></span><button class=\"ds-mbtn\">Confirmar</button></div>",
+      "css": ".ds-modal { position: relative; isolation: isolate; max-width: 300px; padding: 22px 22px 20px; font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-modal::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fffdf5; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-modal h2 { margin: 0 0 12px; font: 400 1.7rem/1.05 \"Permanent Marker\", cursive; color: #9b1536; } .ds-mfield { position: relative; isolation: isolate; display: block; margin-bottom: 16px; } .ds-mfield::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fff; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-mfield input { width: 100%; border: 0; background: transparent; padding: 13px 16px; font: 600 1.05rem/1.2 \"Montserrat\", system-ui, sans-serif; color: #282828; border-radius: 8px; } .ds-mfield input::placeholder { color: #6e6873; } .ds-mfield input:focus-visible { outline: 3px solid #9b1536; outline-offset: 3px; } .ds-mbtn { position: relative; isolation: isolate; font: 800 1rem/1 \"Poppins\", \"Montserrat\", sans-serif; letter-spacing: .01em; color: #fff; padding: 14px 26px; border: 0; background: none; cursor: pointer; transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-mbtn::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #9b1536; border: 2.6px solid #282828; border-radius: 1000px; filter: url(#rough); } .ds-mbtn:hover { transform: rotate(-1.5deg) translateY(-2px); } .ds-mbtn:hover::before { background: #790f2a; } .ds-mbtn:focus-visible { outline: 3px solid #9b1536; outline-offset: 4px; border-radius: 6px; }"
+    },
+    {
+      "name": "Match HUD",
+      "kind": "custom",
+      "refersTo": "hud",
+      "description": "Paper band over the court: team-coloured marker scores at the edges, ink marker timer and burgundy status in the centre, closed by an ink squiggle.",
+      "html": "<div class=\"ds-hud\"><div class=\"ds-hs\" style=\"color:#1f6fc4\">2</div><div class=\"ds-hc\"><div class=\"ds-timer\">3:41</div><div class=\"ds-status\">Partida em andamento</div></div><div class=\"ds-hs\" style=\"color:#c0352f;justify-self:end\">1</div></div>",
+      "css": ".ds-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 24px 16px; background: #fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5 Q40 2 90 5 T190 4.5 T300 6 T420 4 T520 5.5 T599 4' fill='none' stroke='%23282828' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") left bottom / 100% 10px no-repeat; } .ds-hs { font: 400 clamp(2rem, 4vw, 2.8rem)/1 \"Permanent Marker\", cursive; } .ds-hc { text-align: center; } .ds-timer { font: 400 clamp(1.7rem, 3.4vw, 2.3rem)/1.05 \"Permanent Marker\", cursive; color: #282828; font-variant-numeric: tabular-nums; } .ds-status { min-height: 1.2rem; font: 700 .9rem/1.4 \"Montserrat\", system-ui, sans-serif; color: #9b1536; }"
+    },
+    {
+      "name": "Result Sheet",
+      "kind": "card",
+      "refersTo": "result-sheet",
+      "description": "Final score on a tilted note-paper sheet: winner-coloured title, marker score, soft-ink line, one pill.",
+      "html": "<svg width=\"0\" height=\"0\" style=\"position:absolute\"><filter id=\"rough\" x=\"-4%\" y=\"-8%\" width=\"108%\" height=\"116%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"3.4\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></svg><section class=\"ds-result\"><h1 style=\"color:#1f6fc4\">Time Azul venceu!</h1><div class=\"ds-rs\"><span style=\"color:#1f6fc4\">3</span><span class=\"ds-x\">×</span><span style=\"color:#c0352f\">1</span></div><p>Parabéns ao Time Azul!</p></section>",
+      "css": ".ds-result { position: relative; isolation: isolate; max-width: 640px; text-align: center; padding: clamp(28px, 4vw, 44px) clamp(24px, 5vw, 64px); transform: rotate(-.5deg); font: 500 17px/1.6 \"Montserrat\", system-ui, sans-serif; color: #282828; } .ds-result::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: #fffdf5; border: 2.6px solid #282828; border-radius: 6px 9px 5px 8px; filter: url(#rough); } .ds-result h1 { margin: 0 0 14px; font: 400 clamp(2rem, 6vw, 3.2rem)/1.05 \"Permanent Marker\", cursive; } .ds-rs { display: flex; align-items: center; justify-content: center; gap: 22px; font: 400 clamp(3.2rem, 10vw, 5rem)/1 \"Permanent Marker\", cursive; } .ds-x { font-size: .45em; color: #55505a; } .ds-result p { color: #55505a; font-weight: 600; margin: 16px 0 0; }"
     }
   ],
   "narrative": {
     "northStar": "The Classmate's Zine",
-    "overview": "The content pages (Guia, Alunos) look like a zine a classmate drew in marker on notebook paper. Everything structural is a hand stroke: frames, underlines, rules, arrows and highlighter swipes are SVG paths, or CSS outlines bent by one shared displacement filter. Type does the talking in two voices. Permanent Marker is the drawn voice for headings, asides and hand-written links. Montserrat is the readable voice for everything a person has to actually read. The game's own yellow robots are the cast. They point, hold signs and give tips, so the pages feel like part of the game and not a help center bolted onto it.\n\nThe page is white ruled paper with a faint burgundy line every 32px. Density stays loose. Panels, notes and the credits sheet sit slightly tilted, as if pasted in. Católica SC burgundy is the marker colour, so the institution frames the project without a corporate template. Motion is limited to drawing: strokes and swipes draw on once as they scroll into view and then stay put. The page ships drawn; only a running script that can animate hides the strokes first.\n\n**Scope.** What ships today: this world governs the content pages (`public/guia.html`, `public/alunos.html`, `public/zine.css`, `public/zine.js`, `public/alunos.js`). The game screens (`public/index.html`, `public/style.css`, `public/game.js`) still carry their older dark teal arena look and are not described here. Planned (PRODUCT.md principle 3, decided 2026-12-03, issue #10): the game's menus (home, lobby, result) and the in-match scoreboard adopt this zine system, and the arena becomes light zine paper; the robots and puck keep their current drawing. Until that issue ships, don't bring arena tokens into the zine pages, and when it does, migrate the game to these tokens rather than mixing the two. The pages meet the game at the links \"Como jogar\" / \"Quem fez\" on the game home and \"Jogar agora\" on every zine page.",
+    "overview": "The whole product looks like a zine a classmate drew in marker on notebook paper: the content pages (Guia, Alunos) and every game screen, from the home menu through the lobby, the match and the result. Everything structural is a hand stroke: frames, underlines, rules, arrows, highlighter swipes and the court lines themselves are SVG or canvas paths, or CSS outlines bent by one shared displacement filter. Type does the talking in two voices. Permanent Marker is the drawn voice for headings, scores, the timer, asides and hand-written links. Montserrat is the readable voice for everything a person has to actually read. The game's own yellow robots are the cast. They point, hold signs and give tips on the pages, and they play on the paper court in the match.\n\nThe page is white ruled paper with a faint burgundy line every 32px; the arena is the warmer note paper with the same ruling, as if the court were drawn on a slip stuck into the notebook. Density stays loose on the pages and tight in the match. Panels, team boxes, notes and sheets sit slightly tilted, as if pasted in. Católica SC burgundy is the marker colour, so the institution frames the project without a corporate template. Motion is limited to drawing on the pages (strokes and swipes draw on once and stay put) plus the game's own feedback: the pill tilt and a one-shot \"GOL!\" pop.\n\n**Scope.** This world governs every surface that ships: the content pages (`public/guia.html`, `public/alunos.html`, `public/alunos.js`) and all game screens (`public/index.html`: home, lobby, name modal, match HUD and canvas, result), styled by `public/zine.css` (tokens, frames, buttons, header, footer) and `public/style.css` (game-screen components on top of those tokens), with the arena drawn by `public/game.js`. The old dark arena (Orbitron/Rajdhani, dark teal) is gone. `style.css` keeps the game's legacy variable names `--blue`, `--red`, `--gold`, `--teal` and `--muted` on `:root` only because `game.js` writes inline colours with them; they resolve to team-blue, team-red, golden, marker and ink-soft. New code uses the zine names. The robots and puck keep their own illustrated drawing (PRODUCT.md principle 3); the system governs everything around them.",
     "keyCharacteristics": [
       "White notebook paper with faint burgundy ruled lines; ink marker strokes with a slight wobble.",
       "One shared `#rough` SVG displacement filter bends every frame outline, while the content inside stays crisp.",
-      "Burgundy marker for headings, step numbers, links, arrows and underlines; pink highlighter behind key words.",
-      "Permanent Marker headings over Montserrat body, with one Poppins 800 pill per region for the main action and marker hand-links for the rest.",
+      "Burgundy marker for headings, step numbers, links, arrows and underlines; pink highlighter behind key words and the player's own lobby slot.",
+      "Permanent Marker headings, scores and timer over Montserrat body, with one Poppins 800 pill per region for the main action and marker hand-links for the rest.",
       "The game's yellow robot (`#robo` symbol, team colour via `--team`) is the only illustration character.",
-      "Draw-on motion only, played once; the static default is fully drawn."
+      "The match court is drawn in the same ink on note paper, in a deterministic wobble cached once per size.",
+      "Draw-on motion only on the pages, played once; the static default is fully drawn."
     ],
     "rules": [
       {
         "name": "The One Pen Rule",
-        "body": "Burgundy is the only accent pen. Headings, links, numbers, arrows and underlines share it, and no second accent hue enters the UI chrome.",
+        "body": "Burgundy is the only accent pen. Headings, links, numbers, arrows and underlines share it, and no second accent hue enters the UI chrome. Golden is a game-state signal, not a pen.",
         "section": "colors"
       },
       {
         "name": "The Robots Own Yellow Rule",
-        "body": "Robot yellow and the team blue/red appear only inside drawings of the game (robots, puck, field, slot labels). They never tint buttons, backgrounds or text emphasis.",
+        "body": "Robot yellow appears only inside drawings of the game. Team blue and red mark which team something belongs to and nothing else; they never tint buttons, backgrounds or generic emphasis.",
         "section": "colors"
       },
       {
         "name": "The Two Voices Rule",
-        "body": "Permanent Marker is for headings, signatures, hand-links and short asides (a few words). Anything you must read to play goes in Montserrat. Don't use the marker for body text, lists or table cells, except key caps.",
+        "body": "Permanent Marker is for headings, signatures, hand-links, scores, the timer, codes and short asides (a few words). Anything you must read to play goes in Montserrat. Don't use the marker for body text, lists or table cells, except key caps.",
         "section": "typography"
       },
       {
         "name": "The Paper Not Plastic Rule",
-        "body": "Depth is shown with tilt, tape, a warmer paper and a heavier bottom stroke. Never with drop shadows or blur.",
+        "body": "Depth is shown with tilt, tape, a warmer paper and a heavier bottom stroke. Never with drop shadows or blur. The ground shadows inside the robot and puck drawings belong to that artwork, not to the UI.",
         "section": "elevation"
       },
       {
         "name": "The Drawn Line Rule",
-        "body": "Every visible line is a stroke: an SVG path, or an outline under `#rough`. An unfiltered CSS border or `hr` is a defect in this world. Focus outlines are the one exception: they stay crisp for accessibility.",
+        "body": "Every visible line is a stroke: an SVG or canvas path, or an outline under `#rough`. An unfiltered CSS border or `hr` is a defect in this world. Focus outlines are the one exception: they stay crisp for accessibility.",
         "section": "shapes"
       },
       {
@@ -467,19 +681,22 @@
       "**Do** draw every frame as a 2.6px ink outline on `::before` under the shared `#rough` filter, with uneven per-corner radii from the 5–9px hand set (6px 9px 5px 8px on frames).",
       "**Do** keep burgundy (#9b1536) as the single accent pen for headings, links, numbers, arrows, underlines and the primary pill.",
       "**Do** give each region at most one pill and write every other action as a hand-link.",
-      "**Do** set anything that must be read to play in Montserrat 17px/1.6, and keep Permanent Marker for headings, hand-links and short asides.",
+      "**Do** set anything that must be read to play in Montserrat 17px/1.6, and keep Permanent Marker for headings, scores, the timer, hand-links and short asides.",
       "**Do** let the game's yellow robots carry the illustration, with team colour via `--team`.",
       "**Do** ship the page drawn and add the hidden start state only from script (`html.js-anim`), playing draw-on once on entry.",
-      "**Do** quote real game UI labels exactly (for example \"＋ CRIAR SALA\", ★ for the host), highlighted with `mark`."
+      "**Do** quote real game UI labels exactly (for example \"＋ CRIAR SALA\", ★ for the host), highlighted with `mark`.",
+      "**Do** draw the court in ink on note paper with the wobbly marker stroke, goal mouths in the defending team's colour and burgundy posts, and cache it once.",
+      "**Do** use the zine token names in new game code; the legacy `--blue`/`--red`/`--gold`/`--teal`/`--muted` aliases exist only for `game.js`'s inline colours."
     ],
     "donts": [
       "**Don't** use drop shadows, blur or glassy surfaces; depth is tilt, tape and paper tone.",
       "**Don't** draw unfiltered CSS borders or `hr` rules; use the squiggle strokes or a `#rough` outline (focus rings excepted).",
-      "**Don't** use robot yellow or the team colours as UI accents, backgrounds or text emphasis.",
-      "**Don't** bring the old arena look (dark #0b0f14, teal, Orbitron/Rajdhani, glows) into the zine pages; the game moves toward the zine, not the reverse.",
+      "**Don't** use robot yellow or the team colours as UI accents, backgrounds or generic emphasis; team colours mark team identity only.",
+      "**Don't** bring back the old dark arena (dark #0b0f14, teal, Orbitron/Rajdhani, glows) on any screen.",
       "**Don't** put two pills side by side or use a pill for a secondary action.",
-      "**Don't** loop or replay animations, or animate anything except stroke draw-on, swipe reveal, button tilt and nav underline growth.",
-      "**Don't** set body copy, lists or table cells in Permanent Marker."
+      "**Don't** loop or replay animations, or animate anything except stroke draw-on, swipe reveal, button tilt, nav underline growth and the one-shot goal flash.",
+      "**Don't** set body copy, lists or table cells in Permanent Marker.",
+      "**Don't** darken the court for overlays; countdown and pauses use white veils."
     ]
   }
 }
