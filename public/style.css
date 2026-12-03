@@ -175,23 +175,7 @@ kbd {
 }
 
 /* ── Tela inicial / salas ────────────────────── */
-.home-wrap { max-width: 440px; }
 
-.home-card {
-  background: var(--panel);
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  padding: 16px;
-}
-.home-card-title {
-  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
-  color: var(--teal); margin-bottom: .35rem;
-}
-.room-code-input {
-  font-family: 'Orbitron', sans-serif; letter-spacing: .3em; text-transform: uppercase;
-  text-align: center; min-width: 0;
-}
-.room-code-input::placeholder { letter-spacing: .12em; color: var(--muted); }
 
 .room-bar {
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
@@ -216,7 +200,46 @@ kbd {
 
 .msg-line { min-height: 1.4rem; font-size: 1rem; }
 
-/* ── Links da tela inicial ───────────────────── */
-.home-links { display: flex; justify-content: center; gap: 28px; margin-top: 18px; }
-.home-links a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.home-links a:hover, .home-links a:focus-visible { color: var(--teal); }
+
+/* ── Tela inicial no design system Católica SC (zine) ─────────────────
+   Só esta tela usa o zine por enquanto; lobby, partida e resultado
+   seguem no tema escuro até o chamado #10. As variáveis abaixo
+   reescrevem as do tema escuro apenas dentro da tela inicial. */
+#screen-home.zine-screen {
+  --ink: #282828; --teal: #9b1536; --red: #c0352f; --gold: #8a5a00;
+  display: block; overflow-y: auto;
+  color: var(--ink);
+  background-color: #fff;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(155, 21, 54, .07) 31px 32px);
+  font: 500 17px/1.6 "Montserrat", system-ui, sans-serif;
+}
+.zine-screen .home { padding-top: clamp(28px, 5vw, 56px); }
+.zine-screen .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 260px); gap: 24px; align-items: center; }
+.zine-screen .home-hero h1 { max-width: 11ch; }
+.zine-screen .home-mascot { position: relative; width: min(260px, 60vw); justify-self: center; }
+.zine-screen .home-mascot svg { width: 100%; height: auto; transform: rotate(4deg); }
+.zine-screen .home-mascot .bubble { position: absolute; top: -6%; right: -4%; font: 400 1.3rem/1 "Permanent Marker", cursive; color: #9b1536; transform: rotate(8deg); }
+.zine-screen .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); }
+.zine-screen .home-panel { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.zine-screen .home-panel:first-child { transform: rotate(-.6deg); }
+.zine-screen .home-panel:last-child { transform: rotate(.6deg); }
+.zine-screen .home-panel p { margin: 0; }
+.zine-screen .home-panel label { font-weight: 600; color: #55505a; }
+.zine-screen .home-panel .btn { margin-top: auto; }
+.zine-screen .join-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; width: 100%; margin-top: auto; }
+.zine-screen .code-frame { display: block; flex: 1 1 180px; }
+.zine-screen #input-room-code {
+  width: 100%; border: 0; background: transparent; border-radius: 8px;
+  padding: 12px 16px; text-align: center; text-transform: uppercase;
+  font: 400 1.6rem/1 "Permanent Marker", cursive; letter-spacing: .3em; color: #9b1536;
+}
+.zine-screen #input-room-code::placeholder { color: #8a6b73; }
+.zine-screen #input-room-code:focus-visible { outline: 3px solid #9b1536; outline-offset: 3px; }
+.zine-screen .home-msg { min-height: 1.6rem; margin: 22px 0 0; font-weight: 700; }
+@media (max-width: 760px) {
+  .zine-screen .home-hero { grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; align-items: start; }
+  .zine-screen .home-mascot { width: 96px; margin-top: 8px; }
+  .zine-screen .home-mascot .bubble { font-size: 1rem; top: -18%; right: -8%; }
+  .zine-screen .home-actions { grid-template-columns: 1fr; }
+  .zine-screen .home-panel { transform: none !important; }
+}

@@ -54,7 +54,7 @@ A real-time game built by a university class, running publicly under the institu
 
 1. Playing beats reading: every page should get a person into a match faster, not slow them down.
 2. Credit people accurately: names and roles exactly as supplied (PAC is not expanded until confirmed), no invented roles, no personal data beyond names.
-3. The institution's identity frames the project. Decided 2026-12-03 (issue #10): the game's menus (home, lobby, result) and the in-match scoreboard adopt the zine design system, and the arena becomes light zine paper; the robots and puck keep their current drawing.
+3. The institution's identity frames the project. Decided 2026-12-03 (issue #10): the game home screen adopts the zine design system now (issue #9, user request), and the remaining menus (lobby, result) and the in-match scoreboard follow in issue #10, and the arena becomes light zine paper; the robots and puck keep their current drawing.
 4. Everything shown must be true of the running software.
 
 ## Accessibility & Inclusion

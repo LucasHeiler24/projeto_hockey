@@ -3,47 +3,86 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Hockey</title>
+  <title>Hockey de Robôs · Católica SC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="zine.css"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-<!-- ═══════════════════════ TELA INICIAL ═════════════════════ -->
-<div id="screen-home" class="screen">
-  <div class="lobby-wrap home-wrap">
-    <header class="text-center mb-4">
-      <h1 class="orbitron fw-900 text-teal" style="font-size:clamp(1.4rem,5vw,2.1rem);letter-spacing:.06em;">
-        🏒 HOCKEY DE ROBÔS
-      </h1>
-      <p class="rajdhani text-muted mb-0">Crie uma sala e mande o código para seus amigos</p>
-    </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <symbol id="robo" viewBox="0 0 120 120">
+    <rect x="6" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <rect x="98" y="64" width="16" height="34" rx="5" fill="#282828"/>
+    <path d="M20 21h27v25h26V21h27c4 0 7 3 7 7v74c0 4-3 7-7 7H20c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#ffd21f" stroke="#282828" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M17 32v66M103 32v66" style="stroke:var(--team,#1f6fc4)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M33 58l17 6M87 58l-17 6" stroke="#282828" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="76" cy="75" r="9" fill="#fff" stroke="#282828" stroke-width="2.5"/>
+    <circle cx="46" cy="76" r="4.5" fill="#d42b1e"/><circle cx="78" cy="76" r="4.5" fill="#d42b1e"/>
+    <circle cx="46.5" cy="76.5" r="2" fill="#282828"/><circle cx="78.5" cy="76.5" r="2" fill="#282828"/>
+    <path d="M52 92q8 6 16 0" fill="none" stroke="#282828" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="94" cy="30" r="3" fill="#00c46a"/>
+  </symbol>
+</svg>
 
-    <section class="home-card mb-3">
-      <h2 class="home-card-title orbitron">NOVA SALA</h2>
-      <p class="rajdhani text-muted mb-3">Você vira o anfitrião ★ e decide quando a partida começa.</p>
-      <button id="btn-create-room" class="btn-action w-100">＋ CRIAR SALA</button>
-    </section>
-
-    <section class="home-card">
-      <h2 class="home-card-title orbitron">ENTRAR EM UMA SALA</h2>
-      <div class="d-flex gap-2 mt-2">
-        <input id="input-room-code" type="text" class="form-input room-code-input" placeholder="CÓDIGO"
-               maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código da sala"/>
-        <button id="btn-join-room" class="btn-action">ENTRAR</button>
-      </div>
-    </section>
-
-    <div id="home-msg" class="text-center mt-3 rajdhani fw-bold msg-line" role="status"></div>
-
-    <nav class="home-links" aria-label="Sobre o jogo">
+<!-- ═══════════════════════ TELA INICIAL (zine Católica SC) ═════════════════════ -->
+<div id="screen-home" class="screen zine-screen">
+  <header class="zine-head">
+    <a class="wordmark" href="/" aria-label="Hockey de Robôs, início">
+      <svg aria-hidden="true" style="--team:#1f6fc4"><use href="#robo"/></svg>
+      <span><b>Hockey de Robôs</b><small>Católica SC · 2026</small></span>
+    </a>
+    <nav class="zine-nav" aria-label="Principal">
       <a href="/guia">Como jogar</a>
       <a href="/alunos">Quem fez</a>
     </nav>
-  </div>
+  </header>
+
+  <main class="wrap home">
+    <section class="home-hero" aria-labelledby="home-titulo">
+      <div>
+        <h1 id="home-titulo">Hockey de <span class="swipe">Robôs</span></h1>
+        <p class="lead">Crie uma sala, mande o código e jogue com a turma: 3 contra 3, direto no navegador.</p>
+      </div>
+      <div class="home-mascot" aria-hidden="true">
+        <svg viewBox="0 0 120 120" style="--team:#c0352f"><use href="#robo"/></svg>
+        <span class="bubble">bora!</span>
+      </div>
+    </section>
+
+    <div class="home-actions">
+      <section class="home-panel box" aria-labelledby="nova-sala">
+        <h2 id="nova-sala">Nova sala</h2>
+        <p>Você vira o anfitrião&nbsp;★ e decide quando a partida começa.</p>
+        <button id="btn-create-room" class="btn" type="button">＋ Criar sala</button>
+      </section>
+
+      <section class="home-panel box" aria-labelledby="entrar-sala">
+        <h2 id="entrar-sala">Entrar em uma sala</h2>
+        <label for="input-room-code">Código de 5 letras que o anfitrião mandou</label>
+        <div class="join-row">
+          <span class="code-frame box"><input id="input-room-code" type="text" placeholder="CÓDIGO"
+                 maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"/></span>
+          <button id="btn-join-room" class="btn" type="button">Entrar</button>
+        </div>
+      </section>
+    </div>
+
+    <p id="home-msg" class="home-msg" role="status"></p>
+  </main>
+
+  <footer class="zine-foot">
+    <p><strong>Feito pela turma 2026 da Católica SC.</strong><br>Primeira vez? Leia o guia antes de entrar em campo.</p>
+    <a class="hand-link" href="/guia">Como jogar<svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 9C8 6 14 10 22 8M16 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </footer>
 </div>
 
 <!-- ═══════════════════════ TELA LOBBY ═══════════════════════ -->
@@ -167,5 +206,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="netcode.js"></script>
 <script src="game.js"></script>
+<script src="zine.js" defer></script>
 </body>
 </html>
