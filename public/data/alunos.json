@@ -3,6 +3,10 @@
   "ano": 2026,
   "equipe": [
     {
+      "nome": "Mauricio Henning",
+      "papel": "Coordenador do curso de Engenharia de Software"
+    },
+    {
       "nome": "Mirian Bernadete Bertoldi Oberziner",
       "papel": "Coordenadora da extensão"
     },

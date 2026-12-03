@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quem fez · Hockey de Robôs</title>
-  <meta name="description" content="Os alunos da turma 2026 da Católica SC que contribuíram com o Hockey de Robôs, com a coordenação da extensão e o professor do PAC.">
+  <meta name="description" content="Os alunos da turma 2026 da Católica SC que contribuíram com o Hockey de Robôs, com a coordenação do curso de Engenharia de Software, a coordenação da extensão e o professor do PAC.">
   <meta name="theme-color" content="#9b1536">
   <link rel="preload" href="fonts/permanent-marker-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/alunos.json" as="fetch" type="application/json" crossorigin>
@@ -21,7 +21,7 @@
     .crew .pair svg:last-child { transform: rotate(5deg) translateY(-8px); }
     .crew .sign { position: absolute; left: 50%; top: -6%; transform: translateX(-50%) rotate(-3deg); background: var(--paper); padding: 8px 18px; font: 400 clamp(1.2rem, 2vw, 1.6rem)/1 var(--hand); color: var(--marker); white-space: nowrap; }
 
-    .faculty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: 8px; }
+    .faculty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: 8px; }
     .sig { position: relative; margin: 0; padding: 0 0 18px; }
     .sig::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--squiggle-ink) left center / 100% 10px no-repeat; }
     .sig b { display: block; font: 400 clamp(1.5rem, 2.6vw, 2.15rem)/1.15 var(--hand); color: var(--ink); }
@@ -57,6 +57,9 @@
     .empty strong { display: block; font: 400 1.3rem/1.2 var(--hand); color: var(--marker); }
     [hidden] { display: none !important; }
 
+    @media (max-width: 1080px) {
+      .faculty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; }
       .crew { width: min(280px, 70vw); margin-top: 36px; }
@@ -108,7 +111,7 @@
   <section class="wrap hero" aria-labelledby="titulo">
     <div>
       <h1 id="titulo"><span class="swipe">Quem fez</span> o Hockey de Robôs</h1>
-      <p class="lead">Os alunos da turma 2026 da Católica SC que contribuíram com o jogo, com a coordenação da extensão de Mirian Bernadete Bertoldi Oberziner e o professor do PAC Luiz Almeida Junior.</p>
+      <p class="lead">Os alunos da turma 2026 da Católica SC que contribuíram com o jogo, com a coordenação do curso de Engenharia de Software de Mauricio Henning, a coordenação da extensão de Mirian Bernadete Bertoldi Oberziner e o professor do PAC Luiz Almeida Junior.</p>
       <p class="meta" id="meta" hidden></p>
       <div class="finder">
         <div>
@@ -144,6 +147,7 @@
   <section class="wrap section" aria-labelledby="orientacao">
     <div class="section-head"><h2 id="orientacao" class="squiggle">Coordenação e orientação</h2></div>
     <div class="faculty">
+      <p class="sig"><b>Mauricio Henning</b><span>Coordenador do curso de Engenharia de Software</span></p>
       <p class="sig"><b>Mirian Bernadete Bertoldi Oberziner</b><span>Coordenadora da extensão</span></p>
       <p class="sig"><b>Luiz Almeida Junior</b><span>Professor do PAC</span></p>
     </div>
